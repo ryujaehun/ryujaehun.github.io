@@ -5007,5 +5007,92 @@
    "status": "completed"
   },
   "writer_checkpoint_reused": false
+ },
+ "2611.34147": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.34147/score-budget-gpt-c08a3a92.webp",
+    "/assets/images/papers/2611.34147/score-budget-kimi-e03bb854.webp",
+    "/assets/images/papers/2611.34147/score-budget-deepseek-eae9d7d4.webp",
+    "/assets/images/papers/2611.34147/score-budget-opus-599f9334.webp",
+    "/assets/images/papers/2611.34147/mle-budget-gpt-e794f43e.webp",
+    "/assets/images/papers/2611.34147/mle-budget-kimi-6b55263b.webp",
+    "/assets/images/papers/2611.34147/mle-budget-deepseek-79f5d754.webp",
+    "/assets/images/papers/2611.34147/mle-budget-opus-4a3b13f6.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 0,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-11-29-paper-2611.34147.md",
+  "failures": 0,
+  "first_seen": "2026-11-29",
+  "matched": {
+   "adjacent": [
+    "cache"
+   ],
+   "core": [
+    "kv cache",
+    "prefill"
+   ]
+  },
+  "materialized_at": "2026-11-29",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.34147-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.34147-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.34147-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6581,
+  "slug": "paper-2611-34147",
+  "status": "summarized",
+  "summarized_at": "2026-11-29",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "Letting Models Manage Their Own Context: Where We Stand",
+  "translation": {
+   "completed_at": "2026-11-29",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
  }
 }
