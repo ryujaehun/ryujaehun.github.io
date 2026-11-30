@@ -5206,5 +5206,89 @@
    "status": "completed"
   },
   "writer_checkpoint_reused": false
+ },
+ "2611.37561": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-01-paper-2611.37561.md",
+  "failures": 0,
+  "first_seen": "2026-12-01",
+  "matched": {
+   "adjacent": [
+    "decoding",
+    "latency",
+    "long context",
+    "throughput"
+   ],
+   "core": [
+    "speculative decoding"
+   ],
+   "weak": [
+    "large language model",
+    "llm"
+   ]
+  },
+  "materialized_at": "2026-12-01",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.37561-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.37561-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.37561-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6424,
+  "slug": "paper-2611-37561",
+  "status": "summarized",
+  "summarized_at": "2026-12-01",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "DMTP: A Better First Token for Block Drafting via MTP",
+  "translation": {
+   "completed_at": "2026-12-01",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
  }
 }
