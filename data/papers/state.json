@@ -5237,6 +5237,17 @@
    ]
   },
   "materialized_at": "2026-12-01",
+  "notification": {
+   "attempts": 1,
+   "message_sha256": "5053e8bcd54e34bd52a7ee195ceae72eb2cd80d11b9d1f99bd2584223c353617",
+   "notification_id": "paper:2611.37561:ko-en",
+   "sent_at": "2026-11-30T23:23:06.188628+00:00",
+   "status": "sent",
+   "urls": [
+    "https://jaehun.me/posts/paper-2611-37561/",
+    "https://jaehun.me/en/posts/paper-2611-37561/"
+   ]
+  },
   "quality": {
    "scope": "structure-and-evidence-presence",
    "status": "passed",
