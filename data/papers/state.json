@@ -4914,6 +4914,96 @@
   },
   "writer_checkpoint_reused": true
  },
+ "2611.19800": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.19800/decode-speedup-008eea11.webp",
+    "/assets/images/papers/2611.19800/engine-ablation-5b27952d.webp",
+    "/assets/images/papers/2611.19800/kv-sharing-49a7bb6f.webp",
+    "/assets/images/papers/2611.19800/mbt-families-0e602be1.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-03-paper-2611.19800.md",
+  "failures": 0,
+  "first_seen": "2026-12-03",
+  "matched": {
+   "adjacent": [
+    "cache",
+    "decoding",
+    "mixture-of-experts",
+    "throughput"
+   ],
+   "core": [
+    "inference efficiency",
+    "kv cache"
+   ],
+   "weak": [
+    "scaling",
+    "transformer"
+   ]
+  },
+  "materialized_at": "2026-12-03",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.19800-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.19800-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.19800-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6258,
+  "slug": "paper-2611-19800",
+  "status": "summarized",
+  "summarized_at": "2026-12-03",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "Multi-Branch Transformer",
+  "translation": {
+   "completed_at": "2026-12-03",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2611.22115": {
   "assets": {
    "figures": [],
