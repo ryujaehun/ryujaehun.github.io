@@ -5598,5 +5598,94 @@
    "status": "completed"
   },
   "writer_checkpoint_reused": false
+ },
+ "2611.39519": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.39519/figure2-b964d320.webp",
+    "/assets/images/papers/2611.39519/figure3-a6179ae7.webp",
+    "/assets/images/papers/2611.39519/figure4-c426872b.webp",
+    "/assets/images/papers/2611.39519/longvale-decode-scatter-0eb808aa.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-05-paper-2611.39519.md",
+  "failures": 0,
+  "first_seen": "2026-12-05",
+  "matched": {
+   "adjacent": [
+    "attention"
+   ],
+   "named_systems": [
+    "triton",
+    "vllm"
+   ],
+   "systems": [
+    "compression"
+   ],
+   "weak": [
+    "acceleration"
+   ]
+  },
+  "materialized_at": "2026-12-05",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.39519-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.39519-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.39519-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6007,
+  "slug": "paper-2611-39519",
+  "status": "summarized",
+  "summarized_at": "2026-12-05",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "Omni-modal Compression can be Surprisingly Simple",
+  "translation": {
+   "completed_at": "2026-12-05",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
  }
 }
