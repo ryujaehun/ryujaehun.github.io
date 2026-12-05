@@ -5111,6 +5111,98 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2611.23835": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.23835/pdf-page-003.webp",
+    "/assets/images/papers/2611.23835/pdf-page-004.webp",
+    "/assets/images/papers/2611.23835/pdf-page-007.webp",
+    "/assets/images/papers/2611.23835/pdf-page-011.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 4,
+   "tables": 1,
+   "warnings": []
+  },
+  "categories": [
+   "cs.CL",
+   "cs.LG",
+   "cs.PF"
+  ],
+  "draft_path": "content/posts/2026-12-06-paper-2611.23835v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-06",
+  "matched": {
+   "adjacent": [
+    "decoding"
+   ],
+   "core": [
+    "speculative decoding"
+   ],
+   "named_systems": [
+    "sglang"
+   ],
+   "systems": [
+    "mxfp4",
+    "nvfp4"
+   ]
+  },
+  "materialized_at": "2026-12-06",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.23835-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.23835-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.23835-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5977,
+  "slug": "paper-2611-23835v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-06",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "NarrowSpec: Draft Hidden Width Need Not Match the Target in Speculative Decoding",
+  "translation": {
+   "completed_at": "2026-12-06",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": false
+ },
  "2611.26358": {
   "assets": {
    "figures": [],
