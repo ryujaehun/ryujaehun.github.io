@@ -88,7 +88,12 @@ report_quality:
     area: 35
     floor_band: 6층 이상
 deployment:
-  expected_commit: 35c1e391d11e3cac9642311f5ca7e029d1f132f1
+  expected_commit: de949f7a1c908d8705a8820ba12c2ae5c0394714
 
 regional_report:
+  enabled: true
+
+policy_announcements:
+  enabled: true
+housing_spotlight:
   enabled: true
