@@ -4141,6 +4141,94 @@
   "version": "v1",
   "writer_checkpoint_reused": false
  },
+ "2611.06425": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.06425/d3d-main-af0d9cbc.webp",
+    "/assets/images/papers/2611.06425/ablation-layer-pruning-9cc03164.webp",
+    "/assets/images/papers/2611.06425/ablation-async-position-3d6d4929.webp",
+    "/assets/images/papers/2611.06425/d3d-prefill-decode-3f517aef.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 6,
+   "warnings": []
+  },
+  "categories": [
+   "cs.AI",
+   "cs.LG"
+  ],
+  "draft_path": "content/posts/2026-12-11-paper-2611.06425v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-11",
+  "matched": {
+   "adjacent": [
+    "autoregressive",
+    "decoding"
+   ],
+   "core": [
+    "speculative decoding"
+   ],
+   "systems": [
+    "pruning"
+   ]
+  },
+  "materialized_at": "2026-12-11",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.06425-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.06425-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.06425-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5808,
+  "slug": "paper-2611-06425v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-11",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "D3D: Decoupled Diffusion Drafting for Asynchronous Speculative Decoding",
+  "translation": {
+   "completed_at": "2026-12-11",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": false
+ },
  "2611.06500": {
   "assets": {
    "figures": [],
