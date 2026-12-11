@@ -5991,6 +5991,89 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2612.04814": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 3,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-12-paper-2612.04814.md",
+  "failures": 0,
+  "first_seen": "2026-12-12",
+  "matched": {
+   "adjacent": [
+    "autoregressive",
+    "cache",
+    "decoding",
+    "distillation",
+    "throughput"
+   ],
+   "core": [
+    "kv cache",
+    "llm serving",
+    "speculative decoding"
+   ]
+  },
+  "materialized_at": "2026-12-12",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2612.04814-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2612.04814-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2612.04814-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5756,
+  "slug": "paper-2612-04814",
+  "status": "summarized",
+  "summarized_at": "2026-12-12",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/gemini-4-argon",
+  "title": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
+  "translation": {
+   "completed_at": "2026-12-12",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2612.07395": {
   "assets": {
    "figures": [],
