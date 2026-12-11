@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-12"
 tags: null
 title: LiteMoE Customizing On-device LLM Serving via Proxy Submodel Tuning

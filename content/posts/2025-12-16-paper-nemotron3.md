@@ -3,7 +3,6 @@ title: "[논문리뷰]: NVIDIA Nemotron 3: Efficient and Open Intelligence"
 date: "2025-12-16"
 categories:
  - paper-review
- - with-gpt-5.2
 tags:
 - Natural Language Processing
 - Machine Learning

@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-03"
 lastmod: "2026-10-25"
 description: "Meta HDD 연구의 SMART 특징량 분석과 XGBoost 평가를 확인하고, 높은 재현율에도 운영 환경 적용이 어려웠던 이유를 정리합니다."

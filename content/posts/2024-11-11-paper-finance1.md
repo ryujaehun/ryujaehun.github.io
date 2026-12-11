@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 - finance
 date: "2024-11-11"
 tags: null

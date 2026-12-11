@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 comments:
   enabled: true
 date: "2024-11-06"

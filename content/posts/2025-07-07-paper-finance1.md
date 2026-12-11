@@ -3,7 +3,6 @@ categories:
 - 투자
 - 2차전지
 - deep-research
-- with-gemini
 date: "2025-07-07"
 tags:
 - CATL

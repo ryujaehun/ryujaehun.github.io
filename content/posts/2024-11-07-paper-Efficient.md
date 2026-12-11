@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-07"
 tags:
 - Natural Language Processing

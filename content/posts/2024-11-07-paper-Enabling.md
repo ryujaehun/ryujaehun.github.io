@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-07"
 tags: null
 title: Enabling Tensor Language Model to Assist in Generating High-Performance Tensor

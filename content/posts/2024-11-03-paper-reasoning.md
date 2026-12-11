@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-03"
 tags: null
 title: Reasoning over Public and Private Data in Retrieval-Based Systems

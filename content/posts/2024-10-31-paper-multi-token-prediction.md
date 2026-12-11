@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-10-31"
 lastmod: "2026-10-25"
 description: "Multi-token Prediction의 공유 트렁크 학습, 자기 추측 디코딩, 실제 학습 비용과 코드 생성 평가를 원문으로 확인합니다."

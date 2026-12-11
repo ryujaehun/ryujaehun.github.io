@@ -3,7 +3,6 @@ title: "[Paper Review] KIMI K2: OPEN AGENTIC INTELLIGENCE"
 date: "2025-07-26"
 categories:
 - paper-review
-- with-gpt
 - open-source
 - agentic-intelligence
 - RL-alignment

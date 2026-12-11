@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-06"
 tags: null
 title: CDMPP:ADevice-Model Agnostic Framework for Latency Prediction of Tensor Programs

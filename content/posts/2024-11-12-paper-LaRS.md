@@ -1,7 +1,6 @@
 ---
 categories:
 - paper-review
-- with-gpt
 date: "2024-11-12"
 tags: null
 title: LaRS Latent Reasoning Skills for Chain-of-Thought Reasoning
