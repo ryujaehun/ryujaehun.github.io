@@ -6575,5 +6575,93 @@
    "status": "completed"
   },
   "writer_checkpoint_reused": false
+ },
+ "2612.16349": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2612.16349/overview-45822497.webp",
+    "/assets/images/papers/2612.16349/regional-formulations-746e7a10.webp",
+    "/assets/images/papers/2612.16349/spatial-patterns-2a3ff58b.webp",
+    "/assets/images/papers/2612.16349/speed-4a70027d.webp",
+    "/assets/images/papers/2612.16349/qualitative-dc5c62df.webp",
+    "/assets/images/papers/2612.16349/resolution-transfer-a3c62485.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-16-paper-2612.16349.md",
+  "failures": 0,
+  "first_seen": "2026-12-16",
+  "matched": {
+   "adjacent": [
+    "attention"
+   ],
+   "core": [
+    "flashattention",
+    "sparse attention"
+   ],
+   "weak": [
+    "efficient"
+   ]
+  },
+  "materialized_at": "2026-12-16",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2612.16349-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2612.16349-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2612.16349-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5716,
+  "slug": "paper-2612-16349",
+  "status": "summarized",
+  "summarized_at": "2026-12-16",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion",
+  "translation": {
+   "completed_at": "2026-12-16",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
  }
 }
