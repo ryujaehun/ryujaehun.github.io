@@ -6675,6 +6675,93 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2612.20313": {
+  "assets": {
+   "figures": [],
+   "license": null,
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-18-paper-2612.20313.md",
+  "failures": 0,
+  "first_seen": "2026-12-18",
+  "matched": {
+   "adjacent": [
+    "mixture-of-experts",
+    "moe",
+    "throughput"
+   ],
+   "named_systems": [
+    "deepspeed",
+    "vllm"
+   ],
+   "systems": [
+    "fp8",
+    "gpu memory"
+   ],
+   "weak": [
+    "efficiency"
+   ]
+  },
+  "materialized_at": "2026-12-18",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2612.20313-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/mimo-v2.6-flash",
+     "output": "2612.20313-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2612.20313-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6029,
+  "slug": "paper-2612-20313",
+  "status": "summarized",
+  "summarized_at": "2026-12-18",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+  "translation": {
+   "completed_at": "2026-12-18",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2612.25078": {
   "assets": {
    "figures": [
