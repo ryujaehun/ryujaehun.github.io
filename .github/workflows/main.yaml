@@ -35,7 +35,7 @@ jobs:
   # Build job
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux, x64, local-ryujaehun.github.io]
+    runs-on: ubuntu-24.04
     env:
       TZ: Asia/Seoul
       # Chrome uses a Unix socket whose path must fit the OS length limit.
