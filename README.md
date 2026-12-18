@@ -122,4 +122,4 @@ Mermaid가 있는 글은 사이트에 포함된 브라우저 번들을 사용합
 
 ### 부동산 정기 리포트
 
-서울·경기 아파트의 일간 변화·주간 투자 기회·월간 거시·수급 리포트는 `home_report/` private submodule에서 생성합니다. 일간·주간에는 뉴스 이슈를 함께 정리합니다. 설정은 `data/home-report/config.yaml`, 비공개 실행 기록은 블로그 밖에 보관합니다. 운영 방법은 [home_report/README.md](home_report/README.md)를 참고하세요.
+서울·경기 아파트의 주간·월간 시장 리포트(지역별 강세·중립·약세 판단, 가격 모멘텀·수급, 시나리오)는 `home_report/` private submodule에서 생성합니다. 주간에는 뉴스 이슈를 함께 정리합니다. 일간 리포트는 2026-12-19에 폐지했으며 기존 글은 그대로 둡니다. 설정은 `data/home-report/config.yaml`, 비공개 실행 기록은 블로그 밖에 보관합니다. 운영 방법은 [home_report/README.md](home_report/README.md)를 참고하세요.

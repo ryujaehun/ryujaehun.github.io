@@ -40,7 +40,6 @@ llm:
 publish:
   branch: main
   auto: true
-max_daily_news: 5
 metric_max_age_days: 62
 comparison_lag_days: 30
 volume_lag_days: 30
@@ -88,13 +87,11 @@ report_quality:
     area: 35
     floor_band: 6층 이상
 deployment:
-  expected_commit: 37d14744c96e81fd46c7bd995387103f4048413e
+  expected_commit: c6e6930f2fd599be767a61e27640196963449c77
 
 regional_report:
   enabled: true
 
-policy_announcements:
-  enabled: true
 housing_spotlight:
   enabled: true
 friendly_summary:
