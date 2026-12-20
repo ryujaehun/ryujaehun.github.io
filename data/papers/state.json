@@ -4426,6 +4426,93 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2611.06976": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.06976/hero-6656ee8b.webp",
+    "/assets/images/papers/2611.06976/platour-method-cool-gray-59cb0bad.webp",
+    "/assets/images/papers/2611.06976/platour-efficiency-0830983e.webp",
+    "/assets/images/papers/2611.06976/pact-check-v10-be7f2082.webp",
+    "/assets/images/papers/2611.06976/clip-comparison-c9523b3b.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-21-paper-2611.06976.md",
+  "failures": 0,
+  "first_seen": "2026-12-21",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "autoregressive"
+   ],
+   "core": [
+    "prefill"
+   ],
+   "weak": [
+    "efficient"
+   ]
+  },
+  "materialized_at": "2026-12-21",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.06976-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2611.06976-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.06976-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5705,
+  "slug": "paper-2611-06976",
+  "status": "summarized",
+  "summarized_at": "2026-12-21",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "On the Opportunities and Challenges of Prefill-to-Autoregressive Cross-Model Transfer",
+  "translation": {
+   "completed_at": "2026-12-21",
+   "cost_usd": 0,
+   "model": "opencode-go/gemini-4-argon",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2611.08290": {
   "assets": {
    "figures": [],
