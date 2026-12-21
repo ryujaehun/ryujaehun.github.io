@@ -87,7 +87,7 @@ report_quality:
     area: 35
     floor_band: 6층 이상
 deployment:
-  expected_commit: c6e6930f2fd599be767a61e27640196963449c77
+  expected_commit: 0379503b6fcc0bcf37040fc00f77252f3b768432
 
 regional_report:
   enabled: true
