@@ -20,12 +20,14 @@ llm:
   - opencode-go/glm-5.3-flash
   timeout_seconds: 480
   max_attempts: 2
-  total_timeout_seconds: 1680
+  total_timeout_seconds: 2100
+  final_reserve_seconds: 600
+  repair_timeout_seconds: 180
   max_revision_rounds: 3
   reviewers:
     facts:
-    - opencode-go/glm-5.3-flash
     - opencode-go/qwen3.8-flash
+    - opencode-go/glm-5.3-flash
     reader:
     - opencode-go/minimax-m3.1-flash
     - opencode-go/longcat-2.5
@@ -87,7 +89,7 @@ report_quality:
     area: 35
     floor_band: 6층 이상
 deployment:
-  expected_commit: 0379503b6fcc0bcf37040fc00f77252f3b768432
+  expected_commit: 0b768c536a1d62ce241565c754f184f24534a898
 
 regional_report:
   enabled: true
