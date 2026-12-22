@@ -4033,6 +4033,91 @@
   "version": "v1",
   "writer_checkpoint_reused": false
  },
+ "2611.03526": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 5,
+   "warnings": []
+  },
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "cs.CL"
+  ],
+  "draft_path": "content/posts/2026-12-22-paper-2611.03526v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-22",
+  "matched": {
+   "adjacent": [
+    "mixture-of-experts"
+   ],
+   "systems": [
+    "sparsity"
+   ],
+   "weak": [
+    "efficiency",
+    "efficient",
+    "transformer"
+   ]
+  },
+  "materialized_at": "2026-12-22",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2611.03526-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode/hy4-flash-free",
+     "output": "2611.03526-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2611.03526-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5672,
+  "slug": "paper-2611-03526v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-22",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/gemini-4-argon",
+  "title": "Library of Layers (LoL): Adaptively Ordering Transformer Layers at Runtime",
+  "translation": {
+   "completed_at": "2026-12-22",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": false
+ },
  "2611.04814": {
   "assets": {
    "figures": [],
@@ -6463,6 +6548,96 @@
   "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
   "translation": {
    "completed_at": "2026-12-10",
+   "cost_usd": 0,
+   "model": "opencode-go/deepseek-v4.1-flash",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
+ "2612.09934": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-22-paper-2612.09934.md",
+  "failures": 0,
+  "first_seen": "2026-12-22",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "distillation",
+    "kernel"
+   ],
+   "core": [
+    "inference efficiency",
+    "sparse attention"
+   ],
+   "systems": [
+    "pruning",
+    "quantization",
+    "scheduling"
+   ],
+   "weak": [
+    "acceleration",
+    "efficient",
+    "optimization"
+   ]
+  },
+  "materialized_at": "2026-12-22",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2612.09934-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2612.09934-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2612.09934-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5662,
+  "slug": "paper-2612-09934",
+  "status": "summarized",
+  "summarized_at": "2026-12-22",
+  "summary_cost_usd": 0,
+  "summary_model": "opencode-go/deepseek-v4-pro",
+  "title": "MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment",
+  "translation": {
+   "completed_at": "2026-12-22",
    "cost_usd": 0,
    "model": "opencode-go/deepseek-v4.1-flash",
    "quality": {
