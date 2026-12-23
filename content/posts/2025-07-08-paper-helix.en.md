@@ -142,7 +142,7 @@ The remaining pieces—**distributed topology, sparse computation, and energy ef
 <details markdown="block">
 <summary>▶️<strong>Click to expand</strong></summary>
 
-## Prompt 1.1.1 — Research Gap
+## Research Gap
 
 > Analyze the 'Introduction' and 'Related Work' sections to identify the explicit research gap this study aims to fill, the key limitations of existing approaches, and the state of the art at the time of publication.
 
@@ -201,7 +201,7 @@ Helix Parallelism directly addresses this **dual bottleneck problem**.
 **Summary**: Existing TP/KVP models solve either KV duplication or FFN load—but not both.  
 Helix Parallelism introduces per-phase sharding strategies to **overcome both simultaneously**, achieving real-time LLM inference even with million-token contexts.
 
-## Prompt 1.1.2 — Core Hypothesis
+## Core Hypothesis
 
 > What is the central hypothesis of this paper?
 
@@ -209,7 +209,7 @@ Helix Parallelism introduces per-phase sharding strategies to **overcome both si
 
 
 
-## Prompt 1.2.1 — Key Contributions
+## Key Contributions
 
 > List the top 1–3 most distinctive contributions made by this paper. For each, specify whether it introduces a new architecture, training method, theoretical insight, dataset, or novel application of existing methods.
 
@@ -227,7 +227,7 @@ Helix Parallelism introduces per-phase sharding strategies to **overcome both si
 
 > **In short**: Helix Parallelism enables per-phase tailored sharding; HOP-B hides communication latency; and the authors ground this with simulation-backed bottleneck modeling and empirical evidence.
 
-## Prompt 1.2.2 — Author's Perspective on Strengths
+## Author's Perspective on Strengths
 
 > Why do the authors believe their method is superior to prior work?
 
@@ -250,7 +250,7 @@ Helix Parallelism introduces per-phase sharding strategies to **overcome both si
 > The key strength emphasized is that Helix temporally separates Attention (memory-bound) and FFN (compute-bound) phases, and applies phase-specific parallelism to optimize both.
 
 
-## Prompt 1.3.1 — Step-by-Step Algorithm Explanation
+## Step-by-Step Algorithm Explanation
 
 > Explain the core algorithm or method step by step, using a toy example with clearly defined variables.
 
@@ -323,7 +323,7 @@ This process is repeated every token, keeping KV duplication at 0% and FFN load 
 3. **HOP-B**: Hides communication in parallel with compute; reduces visible latency to ≤12%.
 4. **Result**: Extends the latency-throughput Pareto frontier for ultra-long context LLMs.
 
-## Prompt 1.3.2 — The “Secret Weapon”
+## The “Secret Weapon”
 
 > Identify the single most critical formula, algorithm step, or architectural element enabling the paper’s main contribution.
 
@@ -365,7 +365,7 @@ This exact rescaling, performed after a **single All-to-All communication round*
 > In short: this LSE-based partial output recombination is what **makes Helix's dual sharding + GPU reuse architecture possible**—without it, the approach collapses.
 
 
-## Prompt 1.4.1 — Key Results with Metrics
+## Key Results with Metrics
 
 > Analyze key results from the paper. What metrics were used? What benchmarks? What results do the authors highlight most?
 
@@ -422,7 +422,7 @@ HOP-B overlaps token communication with computation, recovering up to 12% TTL.
 - Throughput ↑, TTL ↓ — a rare simultaneous win
 - Communication cost stays low even with growing context due to B·H-scaling All-to-All
 
-## Prompt 1.4.2 — Critical Comparison
+## Critical Comparison
 
 > How does Helix perform compared to baseline and SOTA methods? Are there cases where it doesn’t outperform others?
 
@@ -462,7 +462,7 @@ If *G ≤ K* or *context is short*, traditional TP/KVP may suffice.
 > Bottom line: Helix shines when both memory (KV) and compute (FFN) become bottlenecks. In simpler regimes, classic TP/PP still hold their ground.
 
 
-## Prompt 1.5.1 — Limitations (Acknowledged & Potential)
+## Limitations (Acknowledged & Potential)
 
 > What limitations do the authors acknowledge, and what are some others they didn’t mention?
 
@@ -500,7 +500,7 @@ Helix removes the KV–FFN bottlenecks cleanly—but it’s heavily dependent on
 - Sparse Attention, multi-node, precision robustness, and deployment cost/quality are all open areas.
 - Before deploying Helix, verify whether **your workload actually faces both KV and FFN bottlenecks**.
 
-## Prompt 1.5.2 — Future Research Directions
+## Future Research Directions
 
 > What future work do the authors suggest? What other logical next steps arise from the limitations?
 

@@ -152,11 +152,9 @@ Helix는 “대형 LLM 실시간 서빙” 퍼즐의 핵심 조각을 맞췄다.
 
 
 
-### 프롬프트 1.1.1 (연구의 공백)
+### 연구의 공백
 
-```
-"논문의 'Introduction'과 'Related Work' 섹션을 분석하여, 이 연구가 명시적으로 해결하고자 하는 핵심적인 연구 공백(research gap), 기존 연구의 결정적 한계, 또는 미해결 질문이 무엇인지 설명해 줘. 저자들이 설명하는, 이 논문 출판 시점의 '최신 기술(state of the art)'은 어떤 상태였는지 요약해 줘."
-```
+> 물어본 것: 논문의 'Introduction'과 'Related Work' 섹션을 분석하여, 이 연구가 명시적으로 해결하고자 하는 핵심적인 연구 공백(research gap), 기존 연구의 결정적 한계, 또는 미해결 질문이 무엇인지 설명해 줘. 저자들이 설명하는, 이 논문 출판 시점의 '최신 기술(state of the art)'은 어떤 상태였는지 요약해 줘.
 
 #### 핵심 결론 (한 줄 요약)
 
@@ -218,20 +216,16 @@ Helix Parallelism은 바로 이 **이중 병목을 해소**하기 위해 고안�
 
 
 
-### 프롬프트 1.1.2 (핵심 가설)
+### 핵심 가설
 
-```
-"이 논문의 중심 가설(central hypothesis) 또는 핵심 주장은 무엇인가? '저자들은 [제안 기법]을 사용함으로써 [기존 한계점]을 극복하는 [구체적 결과]를 달성할 수 있다고 가정한다'와 같은 형식으로, 명확하고 간결한 한 문장으로 서술해 줘."
-```
+> 물어본 것: 이 논문의 중심 가설(central hypothesis) 또는 핵심 주장은 무엇인가? '저자들은 [제안 기법]을 사용함으로써 [기존 한계점]을 극복하는 [구체적 결과]를 달성할 수 있다고 가정한다'와 같은 형식으로, 명확하고 간결한 한 문장으로 서술해 줘.
 
 저자들은 Helix Parallelism(통신-은닉 HOP-B 포함)을 사용함으로써 초장기(≥10⁶ 토큰) LLM 디코딩에서 KV 캐시 중복과 FFN 가중치 읽기 병목을 동시에 극복하여 토큰-간 지연을 최대 1.5 × 단축하고, 동일 TTL 예산에서 동시 배치 규모를 32 × 까지 확장할 수 있다고 가정한다.
 
 
-### 프롬프트 1.2.1 (독창성 식별)
+### 독창성 식별
 
-```
- "논문 전체를 바탕으로, 가장 중요하고 독창적인 기여(contribution) 1~3가지를 구별되는 항목으로 나열해 줘. 각각이 새로운 아키텍처 구성요소, 새로운 학습 기법, 새로운 이론적 통찰, 새로운 데이터셋, 또는 기존 방법론의 새로운 적용 중 어디에 해당하는지 명확히 구분해 줘."
-```
+> 물어본 것: 논문 전체를 바탕으로, 가장 중요하고 독창적인 기여(contribution) 1\~3가지를 구별되는 항목으로 나열해 줘. 각각이 새로운 아키텍처 구성요소, 새로운 학습 기법, 새로운 이론적 통찰, 새로운 데이터셋, 또는 기존 방법론의 새로운 적용 중 어디에 해당하는지 명확히 구분해 줘.
 
 #### 한눈에 결론
 
@@ -251,11 +245,9 @@ Helix Parallelism은 바로 이 **이중 병목을 해소**하기 위해 고안�
 > Helix Parallelism은 단계별 맞춤 샤딩, HOP-B는 통신 은닉으로 GPU 활용률을 극대화하며, 이론·실험 분석이 이를 정량적으로 뒷받침한다.
 
 
-### 프롬프트 1.2.2 (저자 관점에서의 강점)
+### 저자 관점에서의 강점
 
-```
-"저자들의 관점에서, 자신들의 접근법이 이전 방법들보다 우월한 이유는 무엇인가? 그들이 자신들의 연구가 지닌 독창성과 강점을 뒷받침하기 위해 사용하는 핵심 논거를 인용하거나 알기 쉽게 설명해 줘."
-```
+> 물어본 것: 저자들의 관점에서, 자신들의 접근법이 이전 방법들보다 우월한 이유는 무엇인가? 그들이 자신들의 연구가 지닌 독창성과 강점을 뒷받침하기 위해 사용하는 핵심 논거를 인용하거나 알기 쉽게 설명해 줘.
 
 **한 줄 요약 | Helix Parallelism은 KV 캐시와 FFN 가중치라는 ‘이중 병목’을 단계별 맞춤 샤딩·통신 은닉(HOP-B)으로 깨 실서비스 TTL을 최대 1.5× 단축하고, 동일 지연 한도 내 동시 사용자 수를 최대 32× 늘린다고 저자들은 주장한다.**
 
@@ -280,11 +272,9 @@ Helix Parallelism은 바로 이 **이중 병목을 해소**하기 위해 고안�
 > 요컨대, 저자들은 <strong>“Attention은 메모리-바운드, FFN은 가중치-바운드”</strong>라는 상반된 병목을 한 레이어 안에서 시간적으로 분리-재조합함으로써, 기존 TP·KVP의 선택적 한계를 동시에 돌파했다는 점을 Helix의 가장 큰 강점으로 내세운다.
 
 
-### 프롬프트 1.3.1 (알고리즘 단계별 설명)
+### 알고리즘 단계별 설명
 
-```
-"핵심 알고리즘, 모델 아키텍처, 또는 주요 방법론을 단계별(step-by-step)로 설명해 줘. 독자는 AI 분야의 대학원생 수준이라고 가정해. 특히, 간단한 문장, 3x3 픽셀 이미지, 작은 상태 공간(state space) 등 아주 간단하고 구체적인 예시(toy example)와 샘플 입력을 만들어서, 이 예시를 통해 각 단계를 거치며 입력이 최종 출력으로 어떻게 변환되는지 전체 과정을 보여줘. 등장하는 모든 핵심 용어와 변수는 그 즉시 정의해 줘."
-```
+> 물어본 것: 핵심 알고리즘, 모델 아키텍처, 또는 주요 방법론을 단계별(step-by-step)로 설명해 줘. 독자는 AI 분야의 대학원생 수준이라고 가정해. 특히, 간단한 문장, 3x3 픽셀 이미지, 작은 상태 공간(state space) 등 아주 간단하고 구체적인 예시(toy example)와 샘플 입력을 만들어서, 이 예시를 통해 각 단계를 거치며 입력이 최종 출력으로 어떻게 변환되는지 전체 과정을 보여줘. 등장하는 모든 핵심 용어와 변수는 그 즉시 정의해 줘.
 
 **한 줄 요약** | Helix Parallelism은 *Attention* 단계에선 KV Parallelism × Tensor Parallelism(≤ K)으로 KV 중복 0 %·DRAM 읽기 최소화, 이어지는 *FFN* 단계에선 동일 GPU 풀을 즉시 TP (또는 TP × EP)로 재구성해 FFN 가중치 로드 병목을 해소하고, HOP-B로 통신을 계산과 겹쳐 TTL을 최대 **1.5× ↓**, 동시 배치 규모를 **32× ↑** 시킨다.
 
@@ -368,11 +358,9 @@ GPU0: 첫 3 차원, GPU1: 나머지 3 차원.
 4. **결과**: 실시간 초장기 디코딩에서 *지연·동시성* Pareto 프론티어를 바깥으로 확장.
 
 
-### 프롬프트 1.3.2 ('비밀 병기' 식별)
+### '비밀 병기' 식별
 
-```
-"이 논문의 핵심 기여를 가능하게 하는 가장 결정적인 단일 수학 공식, 알고리즘 단계, 또는 아키텍처 구성요소를 식별해 줘. 그것의 기능과, 그것이 이 방법론의 성공에 왜 필수적인지 설명해 줘."
-```
+> 물어본 것: 이 논문의 핵심 기여를 가능하게 하는 가장 결정적인 단일 수학 공식, 알고리즘 단계, 또는 아키텍처 구성요소를 식별해 줘. 그것의 기능과, 그것이 이 방법론의 성공에 왜 필수적인지 설명해 줘.
 
 <strong>결론 먼저 | Helix의 ‘비밀 병기’는</strong> 각 KV 파티션이 계산한 *부분 어텐션 출력 Oᵢ*와 *log-sum-exp LSEᵢ*를 **한 번의 All-to-All 후**
 
@@ -414,11 +402,9 @@ $$
 > **요약**: Helix가 “KV 중복 없는 Attention ↔ 가중치 분산 FFN”이라는 두 마리 토끼를 잡을 수 있었던 결정적 열쇠는, **단일 All-to-All 후 LSE 기반으로 어텐션을 정확히 다시 조립하는 이 한 수식/단계**다. 이 ‘재조합 커널’ 없이는 Helix의 2-D 샤딩과 GPU 풀 재활용이라는 핵심 전략 자체가 성립하지 않는다.
 
 
-### 프롬프트 1.4.1 (핵심 결과 분석)
+### 핵심 결과 분석
 
-```
-"'Experiments' 또는 'Results' 섹션의 표와 그림을 포함한 주요 결과를 분석해 줘. 사용된 핵심 성능 지표(performance metrics)는 무엇인가? 어떤 벤치마크 데이터셋에서 결과가 보고되었는가? 저자들이 자신들의 방법론의 성공 증거로 가장 강조하는 주요 결과를 요약해 줘."
-```
+> 물어본 것: 'Experiments' 또는 'Results' 섹션의 표와 그림을 포함한 주요 결과를 분석해 줘. 사용된 핵심 성능 지표(performance metrics)는 무엇인가? 어떤 벤치마크 데이터셋에서 결과가 보고되었는가? 저자들이 자신들의 방법론의 성공 증거로 가장 강조하는 주요 결과를 요약해 줘.
 
 **TL;DR** | *Helix Parallelism* pushes the throughput-vs-latency Pareto frontier outward: on a simulated NVIDIA GB200 node it cuts token-to-token latency (TTL) by **1.5 ×** for DeepSeek-R1 and **1.13 ×** for Llama-405B while letting the system serve **32 ×** and **4 ×** more concurrent users, respectively, under the same latency budget.
 
@@ -488,11 +474,9 @@ $$
 Helix Parallelism은 **TTL·동시성·GPU 효율** 세 마리 토끼를 동시에 잡았음을 실험으로 입증했다. 핵심은 ① Attention 단계의 KVP×TP 샤딩, ② FFN 단계의 즉시 TP(×EP) 재구성, ③ HOP-B로 통신 은닉—이 조합이 초장기 컨텍스트에서도 기존 병렬 기법의 한계를 깔끔히 돌파한다.
 
 
-### 프롬프트 1.4.2 (비판적 비교)
+### 비판적 비교
 
-```
-"제안된 방법론은 논문에서 언급된 주요 베이스라인 및 SOTA(State-of-the-Art) 모델들과 비교하여 어떤 성능을 보이는가? 저자들의 우월성 주장을 가장 강력하게 뒷받침하는 특정 결과나 비교 지점을 식별해 줘. 반대로, 제안된 방법론이 경쟁 모델을 능가하지 못했거나 개선 효과가 미미했던 결과는 없는지 찾아봐. 만약 있다면, 저자들은 이러한 경우에 대해 어떤 이유를 제시하는가?"
-```
+> 물어본 것: 제안된 방법론은 논문에서 언급된 주요 베이스라인 및 SOTA(State-of-the-Art) 모델들과 비교하여 어떤 성능을 보이는가? 저자들의 우월성 주장을 가장 강력하게 뒷받침하는 특정 결과나 비교 지점을 식별해 줘. 반대로, 제안된 방법론이 경쟁 모델을 능가하지 못했거나 개선 효과가 미미했던 결과는 없는지 찾아봐. 만약 있다면, 저자들은 이러한 경우에 대해 어떤 이유를 제시하는가?
 
 #### 한눈에 결론
 
@@ -534,11 +518,9 @@ Helix Parallelism은 **TTL·동시성·GPU 효율** 세 마리 토끼를 동시�
 > **결론적으로**, Helix가 제시한 압도적 수치는 <strong>“KV 중복과 FFN 로드가 동시에 병목”</strong>인 시나리오에서 나왔으며, 다른 병목 지형에서는 기존 TP·PP도 여전히 유효하다는 점을 기억해야 한다.
 
 
-### 프롬프트 1.5.1 (언급된 한계와 잠재적 한계)
+### 언급된 한계와 잠재적 한계
 
-```
-"저자들이 논문에서 명시적으로 인정한 한계점, 약점, 또는 실패 사례(failure modes)는 무엇인가? 다음으로, 방법론과 결과에 대한 당신의 분석을 바탕으로, 저자들이 언급하지 않았을 수 있는 잠재적인 한계나 약점은 무엇이라고 생각하는가? (예: 강력한 가정에 대한 의존성, 확장성 문제, 높은 연산 비용, 일반화의 한계, 잠재적인 부정적 사회 영향 등)"
-```
+> 물어본 것: 저자들이 논문에서 명시적으로 인정한 한계점, 약점, 또는 실패 사례(failure modes)는 무엇인가? 다음으로, 방법론과 결과에 대한 당신의 분석을 바탕으로, 저자들이 언급하지 않았을 수 있는 잠재적인 한계나 약점은 무엇이라고 생각하는가? (예: 강력한 가정에 대한 의존성, 확장성 문제, 높은 연산 비용, 일반화의 한계, 잠재적인 부정적 사회 영향 등)
 
 #### 결론 (1-줄 요약)
 
@@ -587,11 +569,9 @@ Helix Parallelism은 **“KV 중복 + FFN 로드”** 쌍두 병목을 깔끔히
 * 결과적으로, Helix를 실제 서비스에 도입하려면 **(1) 하드웨어 일치 여부, (2) 통신 패브릭, (3) 기대 동시 사용자 규모**를 면밀히 따져 **“우리 워크로드가 정말 이중 병목 구간인지”** 먼저 확인해야 한다.
 
 
-### 프롬프트 1.5.2 (미래 연구 궤적)
+### 미래 연구 궤적
 
-```
-"저자들이 제안하는 구체적인 향후 연구 방향은 무엇인가? 이 논문의 한계점을 바탕으로, 이 연구를 발전시키거나 약점을 극복하기 위해 추구할 수 있는 다른 논리적인 다음 단계나 대안적인 연구 방향은 무엇이 있을까?"
-```
+> 물어본 것: 저자들이 제안하는 구체적인 향후 연구 방향은 무엇인가? 이 논문의 한계점을 바탕으로, 이 연구를 발전시키거나 약점을 극복하기 위해 추구할 수 있는 다른 논리적인 다음 단계나 대안적인 연구 방향은 무엇이 있을까?
 
 #### 요약 — 다음 스텝 한눈에
 
@@ -697,14 +677,12 @@ Llama 3 70B와 같은 모델은 일반적으로 8개의 KV 헤드(Key/Value Head
 이처럼 Helix Parallelism은 각 연산 단계의 특성에 맞춰 GPU의 역할과 데이터 분할 방식을 동적으로 변경함으로써, 16개의 GPU 자원을 한순간도 낭비 없이 최대한 효율적으로 활용하여 빠른 디코딩 속도를 달성합니다.
 
 
-### 프롬프트 구현 및 자원
+### 구현 및 자원
 
-```
-"핵심 소프트웨어 의존성(예: CUDA, MPI, 특정 라이브러리)은 무엇인가? 학습 및 추론 중 예상되는 메모리 점유량(GPU의 경우 VRAM, CPU의 경우 RAM)은 얼마인가? 명시된 하드웨어에서의 처리량(throughput)은 얼마인가(예: images/sec, tokens/sec)? 총 연산 비용(예: 총 FLOPs 또는 Petaflop-days)에 대한 상세한 내역을 제공해 줘."
-```
+> 물어본 것: 핵심 소프트웨어 의존성(예: CUDA, MPI, 특정 라이브러리)은 무엇인가? 학습 및 추론 중 예상되는 메모리 점유량(GPU의 경우 VRAM, CPU의 경우 RAM)은 얼마인가? 명시된 하드웨어에서의 처리량(throughput)은 얼마인가(예: images/sec, tokens/sec)? 총 연산 비용(예: 총 FLOPs 또는 Petaflop-days)에 대한 상세한 내역을 제공해 줘.
 
 **요점만 먼저**
-\*PyTorch 2.3 + CUDA 12.4 / NCCL 2.20 환경에서 Llama-3 70B를 Helix(8-way TP × 4-way KVP = 32 GPU)로 디코딩할 경우, **GPU당 VRAM 요구량 ≈ 6 GB(가중치 ≈ 4.4 GB + KV 캐시 ≈ 0.3 GB + 여유 ≈ 1 GB)**, 클러스터-총 추론 처리량은 **≈ 9.6 × 10⁴ tok s⁻¹**(Helix 미적용 대비 ≈ 4 배)이다. 전체 학습은 6.3 × 10²⁴ FLOPs(≈ 7.3 × 10⁴ PF-day)가 소요되며, 64 × H100 FP8 기준 학습 스루풋은 **9.5 × 10⁴ tok s⁻¹**에서 32 GPU로 선형 축소 시 ≈ 4.8 × 10⁴ tok s⁻¹ 수준이다.([llm-tracker.info][1], [github.com][2], [perplexity.ai][3], [catalog.ngc.nvidia.com][4], [factorialfunds.com][5])
+\*PyTorch 2.3 + CUDA 12.4 / NCCL 2.20 환경에서 Llama-3 70B를 Helix(8-way TP × 4-way KVP = 32 GPU)로 디코딩할 경우, **GPU당 VRAM 요구량 ≈ 6 GB(가중치 ≈ 4.4 GB + KV 캐시 ≈ 0.3 GB + 여유 ≈ 1 GB)**, 클러스터-총 추론 처리량은 **≈ 9.6 × 10⁴ tok s⁻¹**(Helix 미적용 대비 ≈ 4 배)이다. 전체 학습은 6.3 × 10²⁴ FLOPs(≈ 7.3 × 10⁴ PF-day)가 소요되며, 64 × H100 FP8 기준 학습 스루풋은 **9.5 × 10⁴ tok s⁻¹**에서 32 GPU로 선형 축소 시 ≈ 4.8 × 10⁴ tok s⁻¹ 수준이다. ([llm-tracker.info](https://llm-tracker.info/DeepSeek-V3-Architecture), [github.com](https://github.com/huggingface/blog/issues/2345), [perplexity.ai](https://www.perplexity.ai/hub/blog/turbocharging-llama-2-70b-with-nvidia-h100), [catalog.ngc.nvidia.com](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/dgxc-benchmarking/resources/llama31-70b-dgxc-benchmarking-a), [factorialfunds.com](https://www.factorialfunds.com/blog/thoughts-on-llama-3))
 
 ---
 
@@ -727,7 +705,7 @@ Llama 3 70B와 같은 모델은 일반적으로 8개의 KV 헤드(Key/Value Head
 | 모델 가중치       | 70 B × 2 B / 32                                                           | **4.4 GB**              | 4.4 GB                               |
 | 옵티마이저 상태   | —                                                                         | —                       | **70 B × 6 B / 32 ≈ 13 GB**          |
 | 활성화/미세 배치  | 경험적 ≈ 1.5 GB                                                           | 1.5 GB                  | **> 10 GB** (activation + recompute) |
-| KV 캐시           | (128 k tok) → 39 GB/seq (FP16) → 9.8 GB(FP4) (1/32 저장)([github.com][2]) | **0.31 GB**             | —                                    |
+| KV 캐시           | (128 k tok) → 39 GB/seq (FP16) → 9.8 GB(FP4) (1/32 저장) ([github.com](https://github.com/huggingface/blog/issues/2345)) | **0.31 GB**             | —                                    |
 | **총 VRAM / GPU** |                                                                           | **≈ 6 GB**              | **≈ 28 GB**                          |
 
 > Helix의 8 TP × 4 KVP 분할 덕분에 **KV 캐시 복제량을 32 분의 1**로 줄여 대역·메모리 양쪽 부담을 크게 경감한다.
@@ -740,10 +718,10 @@ Llama 3 70B와 같은 모델은 일반적으로 8개의 KV 헤드(Key/Value Head
 | ------------------------ | -------------------------- | --------------------- | ---------------- | ------------------------------------------- |
 | **추론·TP 8** (기준)     | 8 GPU, TP = 8              | 11 ms                 | 90               | \~2.9 k                                     |
 | **Helix (8 TP × 4 KVP)** | 32 GPU                     | **9.7 ms** (1.13 × ↓) | **360** (≈ 4 ×↑) | **\~9.6 × 10⁴**                             |
-| **학습 64 GPU**          | NGC FP8 recipe (TP-4·PP-4) | —                     | 1.5 k            | **9.5 × 10⁴** ([catalog.ngc.nvidia.com][4]) |
+| **학습 64 GPU**          | NGC FP8 recipe (TP-4·PP-4) | —                     | 1.5 k            | **9.5 × 10⁴** ([catalog.ngc.nvidia.com](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/dgxc-benchmarking/resources/llama31-70b-dgxc-benchmarking-a)) |
 | **학습 32 GPU (추정)**   | 선형 스케일                | —                     | 0.75 k           | **4.8 × 10⁴**                               |
 
-*추론 수치는 H100 FP8 실측(767 tok s⁻¹/ GPU) 대비 Helix 4 × 개선폭 가정*([perplexity.ai][3]).
+*추론 수치는 H100 FP8 실측(767 tok s⁻¹/ GPU) 대비 Helix 4 × 개선폭 가정* ([perplexity.ai](https://www.perplexity.ai/hub/blog/turbocharging-llama-2-70b-with-nvidia-h100)).
 
 ---
 
@@ -751,7 +729,7 @@ Llama 3 70B와 같은 모델은 일반적으로 8개의 KV 헤드(Key/Value Head
 
 | 항목        | 식                                                               | 값                     |
 | ----------- | ---------------------------------------------------------------- | ---------------------- |
-| 학습 FLOPs  | **6 · N · D** (N = 70 B, D = 15 T 토큰)([factorialfunds.com][5]) | **6.3 × 10²⁴ FLOPs**   |
+| 학습 FLOPs  | **6 · N · D** (N = 70 B, D = 15 T 토큰) ([factorialfunds.com](https://www.factorialfunds.com/blog/thoughts-on-llama-3)) | **6.3 × 10²⁴ FLOPs**   |
 | PF-day 환산 | FLOPs / (10¹⁵·86 400)                                            | **≈ 7.3 × 10⁴ PF-day** |
 | 전력 예상   | 32 × H100 (≈ 700 W) · 학습 기간 (162→81 days @64→32GPU)          | **≈ 43 MWh**           |
 
@@ -763,18 +741,11 @@ Llama 3 70B와 같은 모델은 일반적으로 8개의 KV 헤드(Key/Value Head
 2. 추론 처리량은 동일 지연 예산에서 **약 4 × 증가**하며, KV 캐시 트래픽이 병목인 환경일수록 Helix 효과가 커진다.
 3. 학습은 여전히 거대-스케일(≈ 7 × 10⁴ PF-day) 과제를 요구하므로, **FP8·ZeRO-3·NVLink NVSwitch** 등 병렬화 최적화가 필수이다.
 
-[1]: https://llm-tracker.info/DeepSeek-V3-Architecture "DeepSeek-V3 Architecture - llm-tracker"
-[2]: https://github.com/huggingface/blog/issues/2345 "Llama3.1 inference memory requirements · Issue #2345 - GitHub"
-[3]: https://www.perplexity.ai/hub/blog/turbocharging-llama-2-70b-with-nvidia-h100 "Turbocharging Llama 2 70B with NVIDIA H100 - Perplexity"
-[4]: https://catalog.ngc.nvidia.com/orgs/nvidia/teams/dgxc-benchmarking/resources/llama31-70b-dgxc-benchmarking-a "Llama 3.1 70B 24.11.1 (DGXC Benchmarking) - NVIDIA NGC"
-[5]: https://www.factorialfunds.com/blog/thoughts-on-llama-3 "Thoughts on Llama 3 - Factorial Funds"
 
 
-### 프롬프트모델 평가 및 지표
+### 모델 평가 및 지표
 
-```
-"평가를 위한 주요 지표는 무엇인가: 지연 시간(latency), 처리량(throughput), 전력 소비, 또는 비용 대비 성능? 시스템은 더 많은 데이터, 사용자, 또는 컴퓨팅 노드에 따라 어떻게 확장되는가?"
-```
+> 물어본 것: 평가를 위한 주요 지표는 무엇인가: 지연 시간(latency), 처리량(throughput), 전력 소비, 또는 비용 대비 성능? 시스템은 더 많은 데이터, 사용자, 또는 컴퓨팅 노드에 따라 어떻게 확장되는가?
 
 #### 결론 (압축 요약)
 

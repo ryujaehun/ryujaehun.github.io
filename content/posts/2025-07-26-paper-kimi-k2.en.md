@@ -173,7 +173,7 @@ Its release sets a new precedent for community-led development of agentic models
 <summary>▶️ <strong>Click to expand for full Q&A analysis</strong></summary>
 
 
-## Prompt 1.1.1 (Research Gap)
+## Research Gap
 
 > *"Based on the 'Introduction' and 'Related Work' sections, what key research gap does this paper explicitly aim to address? What are the critical limitations of existing work or unanswered questions? Summarize the state of the art at the time of publication."*
 
@@ -223,7 +223,7 @@ flowchart LR
 
 ---
 
-## Prompt 1.1.2 (Central Hypothesis)
+## Central Hypothesis
 
 > *"State the paper’s core hypothesis in a single, clear sentence of the form: ‘The authors hypothesize that \[proposed method] can overcome \[limitation] and achieve \[result].’"*
 
@@ -231,7 +231,7 @@ flowchart LR
 
 ---
 
-## Prompt 1.2.1 (Key Contributions)
+## Key Contributions
 
 > *"List the 1–3 most novel and important contributions. Identify whether each is a new architecture, learning technique, dataset, or a new application of an existing method."*
 
@@ -247,7 +247,7 @@ flowchart LR
 
 ---
 
-## Prompt 1.2.2 (Authors' Claimed Strengths)
+## Authors' Claimed Strengths
 
 > *"From the authors’ perspective, what makes their approach better than prior work? Explain their core arguments clearly."*
 
@@ -261,7 +261,7 @@ flowchart LR
 > In short, the authors claim superiority through *training stability*, *dataset diversity*, *broad alignment capability*, and *competitive benchmark results*.
 
 
-## Prompt 1.3.1 (Step-by-Step Algorithm)
+## Step-by-Step Algorithm
 
 > *"Explain the core algorithm or architecture in steps. Include a toy example and define all variables."*
 
@@ -347,7 +347,7 @@ $$
 
 ---
 
-## Prompt 1.3.2 (Key Mechanism – "Secret Weapon")
+## Key Mechanism – "Secret Weapon"
 
 > *"What is the single most critical formula, step, or architecture component in this paper?"*
 
@@ -370,7 +370,7 @@ This is **essential** for preventing unstable optimization in large batches and 
 
 ---
 
-## Prompt 1.4.1 (Key Results)
+## Key Results
 
 > *"What are the most important results from the Experiments/Results section? What metrics and benchmarks were used?"*
 
@@ -392,7 +392,7 @@ This is **essential** for preventing unstable optimization in large batches and 
 
 ---
 
-## Prompt 1.4.2 (Comparative Analysis)
+## Comparative Analysis
 
 > *"How does the proposed method compare to baselines and SOTA models? Any weaknesses?"*
 
@@ -418,7 +418,7 @@ This is **essential** for preventing unstable optimization in large batches and 
 
 ---
 
-## Prompt 1.5.1 (Limitations – Stated & Inferred)
+## Limitations – Stated & Inferred
 
 > *"What limitations do the authors acknowledge, and what additional ones can be inferred?"*
 
@@ -443,7 +443,7 @@ This is **essential** for preventing unstable optimization in large batches and 
 
 ---
 
-## Prompt 1.5.2 (Future Directions)
+## Future Directions
 
 > *"What future research directions do the authors propose? Any logical next steps?"*
 
@@ -484,7 +484,7 @@ graph TB
 </details>
 
 
-## 📊 Prompt 1.7.x (Model Evaluation and Metrics)
+## Model Evaluation and Metrics
 
 > "What are the key performance metrics used for evaluation—latency, throughput, energy, or cost-efficiency? How does the system scale with more data, users, or compute nodes?"
 
