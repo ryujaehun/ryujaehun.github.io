@@ -15,7 +15,7 @@
 {{- printf "<?xml version=%q encoding=%q?>" "1.0" "utf-8" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+    <title>{{ cond .IsHome site.Title (printf "%s | %s" .Title site.Title) | transform.XMLEscape | safeHTML }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ (.Description | default site.Params.description) | transform.XMLEscape | safeHTML }}</description>
     <language>{{ .Language.Locale }}</language>
@@ -31,7 +31,10 @@
       {{/* Naver requests the complete body, rather than Hugo's default summary.
            Escape markup as XML text so feed readers recover the rendered HTML. */}}
       <description>{{- if or $.IsHome (eq $.Section "posts") -}}
-        {{- .Content | transform.XMLEscape | safeHTML -}}
+        {{- /* Icons, copy buttons, heading anchors and utility classes do nothing in a reader. */ -}}
+        {{- $body := replaceRE `(?s)<svg.*?</svg>|<button.*?</button>|<a[^>]*heading-anchor[^>]*>.*?</a>` "" .Content -}}
+        {{- $body = replaceRE `\s+class="[^"]*"` "" $body -}}
+        {{- $body | transform.XMLEscape | safeHTML -}}
       {{- else -}}
         {{- .Summary | transform.XMLEscape | safeHTML -}}
       {{- end -}}</description>

@@ -279,7 +279,7 @@ Nemotron 3가 겨냥하는 핵심 공백은 “**에이전틱/추론 워크로�
 * 지연(latency) 중심에서는 MoE가 **메모리 대역폭 bound**(expert weight read가 지배)로 동작한다고 정리한다. (근거: §2.2) 
 * 처리량(throughput) 중심에서는 token dispatch/aggregate의 **all-to-all 통신량**이 병목이며, 이 통신량은 **K(활성 expert 수)·d(hidden dim)** 에 선형 비례한다고 명시한다. (근거: §2.2) 
 
-**Nemotron 3의 공백 정의:** “MoE의 비선형 예산(대략 (K \times m))을 키워 품질을 올리면서도, **메모리·통신 비용**을 동시에 억제할 하드웨어-인지적 구조가 필요한가?” (근거: §2.2) 
+**Nemotron 3의 공백 정의:** “MoE의 비선형 예산(대략 $K \times m$)을 키워 품질을 올리면서도, **메모리·통신 비용**을 동시에 억제할 하드웨어-인지적 구조가 필요한가?” (근거: §2.2) 
 
 ---
 
@@ -311,7 +311,7 @@ Nemotron 3가 겨냥하는 핵심 공백은 “**에이전틱/추론 워크로�
 | -------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | 추론 처리량               | Nemotron-3-Nano-30B-A3B vs Qwen3-30B-A3B(-Thinking-2507) 상대 처리량 비교 (근거: Fig.2)      | Transformer MoE는 attention+KV-cache 비용이 커서 처리량이 제한된다는 문제의식 (근거: §2.1)  | Mamba-2 + MoE 위주로 attention 층을 “select few”로 최소화 (근거: Fig.1, §2.1)                                |
 | 장문 컨텍스트(1M)          | “context lengths up to 1M tokens”을 제품 요구조건으로 설정 (근거: §1, Abstract)                  | RoPE OOD 문제가 컨텍스트 확장의 대표 장애물 (근거: §2.5)                                | attention layer에서 RoPE 미사용 + CPT 512k/SFT 256k + RL long-context env(입력 32k) (근거: §2.5)           |
-| MoE 효율/품질            | LatentMoE는 routed load와 all-to-all traffic을 (d/\ell) (보통 약 4×) 줄인다고 명시 (근거: Fig.3)  | latency 모드에서는 BW-bound, throughput 모드에서는 all-to-all이 병목 (근거: §2.2)     | latent space로 routing/compute를 옮겨 N, K를 (d/\ell) 배 확장해 “accuracy per byte”를 올림 (근거: §2.2, Fig.3)  |
+| MoE 효율/품질            | LatentMoE는 routed load와 all-to-all traffic을 $d/\ell$ (보통 약 4×) 줄인다고 명시 (근거: Fig.3)  | latency 모드에서는 BW-bound, throughput 모드에서는 all-to-all이 병목 (근거: §2.2)     | latent space로 routing/compute를 옮겨 N, K를 $d/\ell$ 배 확장해 “accuracy per byte”를 올림 (근거: §2.2, Fig.3)  |
 | RL post-training 안정성 | multi-env RL을 “동시 학습”하고, rollout 효율을 위해 async 구조+MTP를 사용 (근거: §2.6)                 | staged 학습은 reward hacking 및 capability degradation 위험 (근거: §2.6)       | GRPO + masked importance sampling을 언급하며 안정성을 확보 (근거: §2.6)                                        |
 
 ---
@@ -343,7 +343,7 @@ Nemotron 3가 겨냥하는 핵심 공백은 “**에이전틱/추론 워크로�
 |  # | Contribution                                                  | 분류                         | 무엇이 “새로운가”                                                                                                                                                                                    | 근거로 확인되는 핵심 포인트(숫자 포함)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | -: | ------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |  1 | **Hybrid Mamba-Transformer MoE 아키텍처**                         | 새로운 아키텍처 구성요소              | MoE를 **비싼 self-attention과 촘촘히 interleave** 하는 대신, **MoE ↔ Mamba-2** 를 주로 interleave하고 **attention layer는 소수만** 두는 하이브리드 레이어 패턴을 “추론 효율(특히 reasoning)” 최적화 목표로 명시적으로 채택했다. (근거: §2.1, Fig.1)   | 생성 중 self-attention은 **KV-cache가 선형 증가** 하므로 expensive하다고 전제하고, Mamba-2는 **generation 중 constant state** 만 저장하면 된다고 대비한다. (근거: §2.1)   또한 Nemotron-3-Nano-30B-A3B가 Qwen3-30B-A3B 대비 **3.3× 상대 throughput( output tokens/s/GPU )** 를 제시한다. (근거: Fig.2, §2.1)                                                                                                                                                                                                                                                           |
-|  2 | **LatentMoE**                                                 | 새로운 아키텍처 구성요소 + 새로운 이론적 통찰 | “MoE 병목은 latency 모드에서는 **메모리 BW**, throughput 모드에서는 **all-to-all 통신**”이라는 배포-모드별 병목 분석 위에서, routed 경로를 **latent dimension(ℓ)** 로 축소해 **통신·가중치 로드**를 함께 줄이는 구조를 제안한다. (근거: §2.2, Fig.3)        | routed parameter loads와 all-to-all traffic을 **(d/ℓ)** 배 줄이며, 문서에서는 **통상 약 4×** 라고 명시한다. (근거: Fig.3)   절감분으로 experts 수를 **(N' = N \cdot d/ℓ)**, top-K를 **(K' = K \cdot d/ℓ)** 로 키운다고 서술한다. (근거: §2.2)   구체 예로 Standard MoE는 **d=4096, total experts=128, active=6**, LatentMoE는 **ℓ=1024, total experts=512, active=22** 로 설정했다. (근거: Tab.1)   동일 조건( **~8B active / ~73B total params, 1T tokens 학습** )에서 LatentMoE가 여러 aggregated 벤치마크에서 우세(예: MMLU-Pro **48.30→52.87**, MMLU **70.10→72.11** )를 보고한다. (근거: Tab.1)   |
+|  2 | **LatentMoE**                                                 | 새로운 아키텍처 구성요소 + 새로운 이론적 통찰 | “MoE 병목은 latency 모드에서는 **메모리 BW**, throughput 모드에서는 **all-to-all 통신**”이라는 배포-모드별 병목 분석 위에서, routed 경로를 **latent dimension(ℓ)** 로 축소해 **통신·가중치 로드**를 함께 줄이는 구조를 제안한다. (근거: §2.2, Fig.3)        | routed parameter loads와 all-to-all traffic을 **(d/ℓ)** 배 줄이며, 문서에서는 **통상 약 4×** 라고 명시한다. (근거: Fig.3)   절감분으로 experts 수를 **$N' = N \cdot d/\ell$**, top-K를 **$K' = K \cdot d/\ell$** 로 키운다고 서술한다. (근거: §2.2)   구체 예로 Standard MoE는 **d=4096, total experts=128, active=6**, LatentMoE는 **ℓ=1024, total experts=512, active=22** 로 설정했다. (근거: Tab.1)   동일 조건( **~8B active / ~73B total params, 1T tokens 학습** )에서 LatentMoE가 여러 aggregated 벤치마크에서 우세(예: MMLU-Pro **48.30→52.87**, MMLU **70.10→72.11** )를 보고한다. (근거: Tab.1)   |
 |  3 | **Multi-environment RL post-training(동시 학습) + 효율적 RL 시스템 설계** | 새로운 학습 기법                  | 과거 “task별 staged RL” 대비, 수학/코딩/툴유즈/롱컨텍스트 등 **다양한 RL 환경을 하나의 RL 런에서 동시 학습** 하는 전략을 전면에 두고, 이를 **더 안정적이며 reward hacking에 덜 취약** 하다고 주장한다. (근거: §2.6, Fig.7)                                     | rollout 효율을 위해 **훈련-추론 분리(asynchronous RL)** 및 **multi-token prediction(MTP) 기반 rollout 가속** 을 사용한다고 명시한다. (근거: §2.6)   학습 안정화를 위해 **GRPO(Shao et al., 2024) + masked importance sampling** 을 사용한다고 서술한다. (근거: §2.6)   또한 post-training 스택으로 **NeMo-RL( Apache 2.0 )**, **NeMo-Gym** 을 언급한다. (근거: §2.6)                                                                                                                                                                                                               |
 
 
@@ -370,13 +370,13 @@ Nemotron 3는 MoE 층을 “비싼 self-attention”과 촘촘히 섞는 대신,
 ### 2) MoE의 “배포 모드별 병목”을 정면으로 모델 설계에 반영
 
 저자들은 MoE가 latency 중심에서는 **메모리 BW-bound(가중치 read 지배)** 이고, throughput 중심에서는 **all-to-all 통신(토큰 dispatch/aggregate)** 이 병목이라고 분해한다. (근거: §2.2) 
-또한 all-to-all 통신량이 **top-K active experts (K)** 와 **hidden dim (d)** 에 선형 비례한다고 명시해, “품질 향상(더 큰 (K))”이 곧 “통신 병목 악화”로 직결됨을 논거로 삼는다. (근거: §2.2)  
+또한 all-to-all 통신량이 **top-K active experts $K$** 와 **hidden dim $d$** 에 선형 비례한다고 명시해, “품질 향상(더 큰 $K$)”이 곧 “통신 병목 악화”로 직결됨을 논거로 삼는다. (근거: §2.2)  
 
-### 3) LatentMoE: MoE all-to-all/weight load를 (d/\ell) 배 줄이고 그 예산을 품질로 재투자
+### 3) LatentMoE: MoE all-to-all/weight load를 $d/\ell$ 배 줄이고 그 예산을 품질로 재투자
 
 LatentMoE는 routed 경로를 latent dim $(\ell < d)$로 옮겨 **routed parameter loads + all-to-all traffic** 를 **$(d/\ell)$ 배(통상 약 4×)** 절감한다고 주장한다. (근거: Fig.3, §2.2)  
 절감된 예산으로 experts 수를 $(N' = N \cdot d/\ell)$, top-K를 $(K' = K \cdot d/\ell)$로 키워 **accuracy per byte** 를 개선하되, 전체 추론 비용은 대략 일정하게 유지한다고 설명한다. (근거: §2.2, Fig.3)  
-구체 설정 예로 Standard MoE는 **(d=4096), experts=128, active=6** 이고 LatentMoE는 **$(\ell=1024)$, experts=512, active=22** 로 제시한다. (근거: §2.2) 
+구체 설정 예로 Standard MoE는 **$d=4096$, experts=128, active=6** 이고 LatentMoE는 **$(\ell=1024)$, experts=512, active=22** 로 제시한다. (근거: §2.2) 
 동일 조건(Active $(\approx)$ 8B params, Total $(\approx)$ 73B params, 학습 **1T tokens** )에서 LatentMoE가 Standard MoE 대비 MMLU-Pro **48.30%→52.87%**, MMLU **70.10%→72.11%** 등으로 일관되게 우수하다고 보고한다. (근거: Tab.1)  
 
 ### 4) 1M tokens 장문 컨텍스트: RoPE OOD 문제를 구조적으로 회피하고 “graceful degradation”을 강조
@@ -411,7 +411,7 @@ Nemotron 3는 “thinking trace에 사용할 최대 토큰 수”를 유저가 �
 
 ##  저자들이 암묵적으로 만드는 ‘종합 논리’ 한 줄로 정리
 
-**Hybrid(Attention 최소화)로 tokens/s를 확보하고, LatentMoE로 MoE 병목을 (d/\ell) 만큼 줄여 품질을 올리며, 1M 컨텍스트 + 동시 멀티환경 RL + 예산 제어로 agentic/reasoning 실사용 요구를 end-to-end로 커버한다** 는 것이 저자들의 “우월성” 서사다. (근거: §1, §2.1, §2.2, §2.5, §2.6, §2.7, Fig.2, Fig.3, Tab.1, Tab.3)     
+**Hybrid(Attention 최소화)로 tokens/s를 확보하고, LatentMoE로 MoE 병목을 $d/\ell$ 만큼 줄여 품질을 올리며, 1M 컨텍스트 + 동시 멀티환경 RL + 예산 제어로 agentic/reasoning 실사용 요구를 end-to-end로 커버한다** 는 것이 저자들의 “우월성” 서사다. (근거: §1, §2.1, §2.2, §2.5, §2.6, §2.7, Fig.2, Fig.3, Tab.1, Tab.3)     
 
 
 ## 프롬프트 1.3.1 (알고리즘 단계별 설명)
@@ -494,9 +494,9 @@ expert 출력들을 게이트 가중치로 합성한 뒤, 다시 $(d)$ 로 proje
 ### Step 3.5: 비용/스케일링 규칙(핵심 공식)
 
 routed 비용을 줄인 만큼 experts 수와 top-$(K)$를
-[
+$$
 N' = N \cdot \frac{d}{\ell}, \quad K' = K \cdot \frac{d}{\ell}
-]
+$$
 로 늘린다고 명시한다. (근거: §2.2) 
 
 ---
@@ -516,51 +516,51 @@ I =
 1 0 0
 ```
 
-* 토큰 시퀀스 (x_{1:9} = [1,0,1,0,1,0,1,0,0])
-* 시퀀스 길이 (T=9)
+* 토큰 시퀀스 $x_{1:9} = [1,0,1,0,1,0,1,0,0]$
+* 시퀀스 길이 $T=9$
 
 ### 4.2 Toy 차원/모수 설정
 
-* hidden dim (d=6)
+* hidden dim ($d=6$)
 * latent dim $(\ell=3)$  (즉 $(\frac{d}{\ell} = 2)$, routed payload가 2× 줄어드는 형태를 흉내) (근거: Fig.3의 “$(\frac{d}{\ell})$” 규칙) 
-* experts (N=4), 활성 (K=2)
+* experts ($N=4$), 활성 $K=2$
 
 ---
 
-## 5) Step-by-step: 한 토큰 (t) 에 대한 LatentMoE forward (숫자 예시)
+## 5) Step-by-step: 한 토큰 $t$ 에 대한 LatentMoE forward (숫자 예시)
 
 ### Step 5.1 Embed 후 hidden $(h_t)$ 를 얻었다고 하자
 
 toy로 다음 hidden을 가정:
 
-[
+$$
 h_t =
 \begin{bmatrix}
-2\0\1\-1\0\1
+2\\0\\1\\-1\\0\\1
 \end{bmatrix} \in \mathbb{R}^6
-]
+$$
 
 ### Step 5.2 Down-project $(z_t = W_{\text{down}} h_t)$
 
 toy로 “앞 3개 성분만 취한다”고 두면:
 
-[
+$$
 z_t =
 \begin{bmatrix}
-2\0\1
+2\\0\\1
 \end{bmatrix} \in \mathbb{R}^3
-]
+$$
 
-### Step 5.3 Gating 점수 계산 후 Top-(K)=2 선택
+### Step 5.3 Gating 점수 계산 후 Top-$K$=2 선택
 
 gate 점수(예시)는
-[
-\text{score} = z_t^\top W_g = [3,;1,;-2,;0]
-]
+$$
+\text{score} = z_t^\top W_g = [3,\;1,\;-2,\;0]
+$$
 이고 softmax 확률은 대략
-[
-p \approx [0.839,;0.114,;0.006,;0.042]
-]
+$$
+p \approx [0.839,\;0.114,\;0.006,\;0.042]
+$$
 라 하자.
 → Top-2 experts는 ($e_0$, $e_1$).
 
@@ -574,25 +574,25 @@ toy expert 함수(선형)로 두면:
 ### Step 5.5 Weighted aggregate (선택된 2개만 정규화해 합친다고 가정)
 
 선택된 두 확률만 정규화하면
-[
+$$
 w_0 \approx 0.881,\quad w_1 \approx 0.119
-]
+$$
 따라서
-[
+$$
 z^{\text{out}}_t = w_0 e_0(z_t) + w_1 e_1(z_t)
-= [1.7616,;0.2384,;1.0000]
-]
+= [1.7616,\;0.2384,\;1.0000]
+$$
 
 ### Step 5.6 Up-project
 
 toy로 “앞 3개 슬롯에만 다시 채운다”고 두면
 
-[
+$$
 h^{\text{MoE}}_t =
 \begin{bmatrix}
-1.7616\0.2384\1.0000\0\0\0
+1.7616\\0.2384\\1.0000\\0\\0\\0
 \end{bmatrix} \in \mathbb{R}^6
-]
+$$
 
 이로써 “routing/compute는 $(\ell)$에서 하고, 최종 출력은 $(d)$로 복귀”라는 LatentMoE 핵심 동작을 따라갔다. (근거: §2.2의 latent에서 compute 후 $(d)$로 복귀) 
 
@@ -604,18 +604,18 @@ Nemotron 3는 Mamba-2가 생성 중 **constant state만 저장** 한다고 설�
 이를 직관적으로 보여주기 위해, 상태 $(s_t)$ 가 스칼라 1개인 toy recurrence를 가정한다(실제 Mamba-2는 더 복잡한 벡터 상태).
 
 * 상태 업데이트(예시):
-  [
+  $$
   s_t = 0.5 s_{t-1} + 0.1 \cdot \text{sum}(h_t)
-  ]
+  $$
 * 출력(예시):
-  [
+  $$
   y_t = h_t + s_t
-  ]
+  $$
 
-초기 (s_0=0), 입력 hidden을 순서대로
-[
-h_1=[1,0,0,0,0,0],; h_2=[0,1,0,0,0,0],; h_3=[0,0,1,0,0,0]
-]
+초기 $s_0=0$, 입력 hidden을 순서대로
+$$
+h_1=[1,0,0,0,0,0],\; h_2=[0,1,0,0,0,0],\; h_3=[0,0,1,0,0,0]
+$$
 로 두면:
 
 * $(t=1)$: $(s_1=0.1)$, $(y_1=[1.1,0.1,0.1,0.1,0.1,0.1])$
@@ -658,8 +658,8 @@ LatentMoE를 **Standard MoE로 대체(=제거)** 하면, 동일 규모(약 **8B 
 
 ### 1) MoE 병목이 “배포 모드”에 따라 다르다  (근거: §2.2) 
 
-* **Latency-focused** 에서는 expert weight를 메모리에서 읽는 비용이 지배적이며, expert 행렬 크기는 $(d \times m)$ 이라 **BW 비용을 줄이려면 (d) 또는 (m) 감소가 필요** 하다고 정리한다. (근거: §2.2) 
-* **Throughput-focused** 에서는 token dispatch/aggregate의 **all-to-all 통신** 이 병목이며, 통신량은 (K) 와 (d) 에 선형 비례하고 (m) 과는 무관하다고 명시한다. (근거: §2.2)  
+* **Latency-focused** 에서는 expert weight를 메모리에서 읽는 비용이 지배적이며, expert 행렬 크기는 $(d \times m)$ 이라 **BW 비용을 줄이려면 $d$ 또는 $m$ 감소가 필요** 하다고 정리한다. (근거: §2.2) 
+* **Throughput-focused** 에서는 token dispatch/aggregate의 **all-to-all 통신** 이 병목이며, 통신량은 $K$ 와 $d$ 에 선형 비례하고 $m$ 과는 무관하다고 명시한다. (근거: §2.2)  
 
 $$
 \text{All-to-all comm volume} \propto K \cdot d \quad (\text{independent of } m)
@@ -668,13 +668,13 @@ $$
 
 ### 2) LatentMoE는 routed 경로를 $(d \rightarrow \ell)$ 로 축소해 “병목에 직결되는 payload”를 줄인다  (근거: Fig.3, §2.2) 
 
-* 토큰 임베딩을 (d) 에서 (\ell < d) 로 project한 뒤, **experts를 latent space에서만 동작** 시키고 다시 (d) 로 project-back 한다. (근거: §2.2) 
+* 토큰 임베딩을 $d$ 에서 $\ell < d$ 로 project한 뒤, **experts를 latent space에서만 동작** 시키고 다시 $d$ 로 project-back 한다. (근거: §2.2) 
 * 이로 인해 **per-expert weight load + all-to-all payload** 가 $(\frac{d}{\ell})$ 배 감소하며, 문서는 “typically about **4×**”라고 적는다. (근거: Fig.3) 
 
 ### 3) 절감된 예산을 “비선형 예산과 expert 다양성”으로 재투자한다  (근거: Fig.3, §2.2) 
 
-* 절감분을 이용해 **experts 수 (N)** 와 **top-(K) active experts (K)** 를 동일 배수 $(\frac{d}{\ell})$ 로 키운다고 명시한다. (근거: §2.2) 
-* 문서의 설명대로라면, $(\ell)$ 축소로 생긴 비용 감소가 (N), (K) 증가를 상쇄해 **overall inference cost를 대략 일정하게 유지하면서** 품질(accuracy per byte)을 올리는 구조다. (근거: Fig.3) 
+* 절감분을 이용해 **experts 수 $N$** 와 **top-$K$ active experts $K$** 를 동일 배수 $(\frac{d}{\ell})$ 로 키운다고 명시한다. (근거: §2.2) 
+* 문서의 설명대로라면, $(\ell)$ 축소로 생긴 비용 감소가 $N$, $K$ 증가를 상쇄해 **overall inference cost를 대략 일정하게 유지하면서** 품질(accuracy per byte)을 올리는 구조다. (근거: Fig.3) 
 
 ### 4) 그래서 “같은 active/total Params, 같은 학습 토큰”에서도 정확도가 오른다  (근거: Tab.1) 
 

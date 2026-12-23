@@ -360,13 +360,13 @@ As a result, Nemotron-3-Nano-30B-A3B reports **3.3× relative throughput (output
 ### 2) "Per-deployment-mode bottleneck" of MoE reflected head-on in the model design
 
 The authors decompose MoE as being **memory-BW-bound (dominated by weight reads)** in latency-focused settings and bottlenecked by **all-to-all communication (token dispatch/aggregate)** in throughput-focused settings. (source: §2.2)
-They further specify that all-to-all communication volume scales **linearly with top-K active experts (K) and hidden dim (d)**, using as an argument that "raising quality (larger (K))" directly translates to "worsened communication bottleneck." (source: §2.2)
+They further specify that all-to-all communication volume scales **linearly with top-K active experts $K$ and hidden dim $d$**, using as an argument that "raising quality (larger $K$)" directly translates to "worsened communication bottleneck." (source: §2.2)
 
 ### 3) LatentMoE: cut MoE all-to-all/weight load by (d/ℓ) and reinvest that budget into quality
 
 LatentMoE claims to move the routed path into a latent dim (ℓ < d), cutting **routed parameter loads + all-to-all traffic** by **(d/ℓ)** (typically about **4×**). (source: Fig.3, §2.2)
 It explains that the saved budget scales the number of experts to (N' = N · d/ℓ) and top-K to (K' = K · d/ℓ), improving **accuracy per byte** while keeping the overall inference cost roughly constant. (source: §2.2, Fig.3)
-As concrete configuration examples, Standard MoE is **(d=4096), experts=128, active=6** and LatentMoE is **(ℓ=1024), experts=512, active=22**. (source: §2.2)
+As concrete configuration examples, Standard MoE is **$d=4096$, experts=128, active=6** and LatentMoE is **(ℓ=1024), experts=512, active=22**. (source: §2.2)
 Under identical conditions (Active ≈ 8B params, Total ≈ 73B params, trained on **1T tokens**), LatentMoE is reported to be consistently better than Standard MoE, e.g., MMLU-Pro **48.30%→52.87%**, MMLU **70.10%→72.11%**. (source: Tab.1)
 
 ### 4) 1M-token long context: structurally avoiding the RoPE OOD problem and stressing "graceful degradation"
@@ -416,12 +416,12 @@ Nemotron 3's "core methodology" combines **(A) a hybrid layer pattern that mainl
 ## 0) Term/variable definitions (defined immediately)
 
 - (T): sequence length (tokens)
-- (x_{1:T}): input token sequence
-- (d): model hidden dimension (e.g., 4096) (source: §2.3/Tab.1 description)
+- $x_{1:T}$: input token sequence
+- $d$: model hidden dimension (e.g., 4096) (source: §2.3/Tab.1 description)
 - (ℓ): latent dimension used for the routed path in LatentMoE, (ℓ < d) (source: §2.2)
-- (N): (total) number of experts, (K): number of active (top-(K)) experts per token (source: §2.2)
-- (h_t ∈ ℝ^d): hidden state of the t-th token
-- (z_t ∈ ℝ^ℓ): latent state of the LatentMoE routed path
+- $N$: (total) number of experts, $K$: number of active (top-$K$) experts per token (source: §2.2)
+- $h_t ∈ ℝ^d$: hidden state of the t-th token
+- $z_t ∈ ℝ^\ell$: latent state of the LatentMoE routed path
 - **KV-cache**: a cache that stores and reuses the K/V of past tokens in self-attention decoding (grows linearly with length) (source: §2.1)
 - **Mamba-2 layer**: a sequence-modeling layer that stores **only a constant state** during generation (source: §2.1)
 - **LatentMoE**: an MoE that reduces routed-expert input from (d → ℓ) to cut **routed parameter loads + all-to-all traffic by a factor of (d/ℓ)** (source: Fig.3)
@@ -462,15 +462,15 @@ Rather than densely mixing MoE layers with "expensive self-attention," **MoE is 
 
 ## 3) Core block 2: LatentMoE (step-by-step)
 
-LatentMoE explains that it reduces the token's routed path from (d) to (ℓ), shrinking the **communication/memory bottleneck by a factor of (d/ℓ)**, and uses the savings to raise the number of experts and top-(K) by the same multiple, improving "accuracy per byte." (source: Fig.3)
+LatentMoE explains that it reduces the token's routed path from $d$ to (ℓ), shrinking the **communication/memory bottleneck by a factor of (d/ℓ)**, and uses the savings to raise the number of experts and top-$K$ by the same multiple, improving "accuracy per byte." (source: Fig.3)
 
 ### Step 3.1: Down-project ((d → ℓ))
 
-Each token hidden state (h_t ∈ ℝ^d) is projected down to a latent (z_t ∈ ℝ^ℓ). (source: §2.2)
+Each token hidden state $h_t ∈ ℝ^d$ is projected down to a latent $z_t ∈ ℝ^\ell$. (source: §2.2)
 
-### Step 3.2: Route (gating) + top-(K) selection
+### Step 3.2: Route (gating) + top-$K$ selection
 
-The gate produces scores for the experts from (z_t), activating only the top-(K) experts. Because the routed path is in the latent space, **the all-to-all payload and expert weight load decrease by (d/ℓ)**. (source: §2.2/Fig.3)
+The gate produces scores for the experts from $z_t$, activating only the top-$K$ experts. Because the routed path is in the latent space, **the all-to-all payload and expert weight load decrease by (d/ℓ)**. (source: §2.2/Fig.3)
 
 ### Step 3.3: Expert compute in latent space
 
@@ -478,14 +478,14 @@ The selected experts perform an FFN (or MLP) transform **in the latent space onl
 
 ### Step 3.4: Aggregate + Up-project ((ℓ → d))
 
-The expert outputs are combined with gate weights and then projected back to (d). (source: §2.2)
+The expert outputs are combined with gate weights and then projected back to $d$. (source: §2.2)
 
 ### Step 3.5: Cost/scaling rule (core formula)
 
-The paper states that, in proportion to the reduction in routed cost, the number of experts and top-(K) are scaled up as
-[
+The paper states that, in proportion to the reduction in routed cost, the number of experts and top-$K$ are scaled up as
+$$
 N' = N \cdot \frac{d}{\ell}, \quad K' = K \cdot \frac{d}{\ell}
-]
+$$
 (source: §2.2)
 
 ---
@@ -505,111 +505,111 @@ I =
 1 0 0
 ```
 
-- Token sequence (x_{1:9} = [1,0,1,0,1,0,1,0,0])
-- Sequence length (T=9)
+- Token sequence $x_{1:9} = [1,0,1,0,1,0,1,0,0]$
+- Sequence length ($T=9$)
 
 ### 4.2 Toy dimensions/hyperparameters
 
-- hidden dim (d=6)
+- hidden dim ($d=6$)
 - latent dim (ℓ=3)  (i.e., (d/ℓ = 2), mimicking a 2× reduction in routed payload) (source: the "(d/ℓ)" rule in Fig.3)
-- experts (N=4), active (K=2)
+- experts ($N=4$), active ($K=2$)
 
 ---
 
-## 5) Step-by-step: LatentMoE forward pass for one token (t) (numeric example)
+## 5) Step-by-step: LatentMoE forward pass for one token $t$ (numeric example)
 
-### Step 5.1 Suppose the hidden state (h_t) is obtained after embedding
+### Step 5.1 Suppose the hidden state $h_t$ is obtained after embedding
 
 Assume the following hidden state for the toy:
 
-[
+$$
 h_t =
 \begin{bmatrix}
-2\0\1\-1\0\1
+2\\0\\1\\-1\\0\\1
 \end{bmatrix} \in \mathbb{R}^6
-]
+$$
 
-### Step 5.2 Down-project (z_t = W_down h_t)
+### Step 5.2 Down-project $z_t = W_{\text{down}} h_t$
 
 For the toy, assume "take only the first 3 components":
 
-[
+$$
 z_t =
 \begin{bmatrix}
-2\0\1
+2\\0\\1
 \end{bmatrix} \in \mathbb{R}^3
-]
+$$
 
-### Step 5.3 Compute gating scores, then select top-(K)=2
+### Step 5.3 Compute gating scores, then select top-$K$=2
 
 The gate scores (example) are
-[
-\text{score} = z_t^\top W_g = [3,;1,;-2,;0]
-]
+$$
+\text{score} = z_t^\top W_g = [3,\;1,\;-2,\;0]
+$$
 and the softmax probabilities are roughly
-[
-p \approx [0.839,;0.114,;0.006,;0.042]
-]
-→ Top-2 experts are (e_0, e_1).
+$$
+p \approx [0.839,\;0.114,\;0.006,\;0.042]
+$$
+→ Top-2 experts are $e_0, e_1$.
 
 ### Step 5.4 Experts transform in the latent space
 
 Assume toy expert functions (linear):
 
-- (e_0(z_t) = [2,0,1])
-- (e_1(z_t) = [0,2,1])
+- $e_0(z_t) = [2,0,1]$
+- $e_1(z_t) = [0,2,1]$
 
 ### Step 5.5 Weighted aggregate (assume the selected 2 are normalized and summed)
 
 Normalizing the two selected probabilities:
-[
+$$
 w_0 \approx 0.881,\quad w_1 \approx 0.119
-]
+$$
 hence
-[
+$$
 z^{\text{out}}_t = w_0 e_0(z_t) + w_1 e_1(z_t)
-= [1.7616,;0.2384,;1.0000]
-]
+= [1.7616,\;0.2384,\;1.0000]
+$$
 
 ### Step 5.6 Up-project
 
 For the toy, assume "fill only the first 3 slots again":
 
-[
+$$
 h^{\text{MoE}}_t =
 \begin{bmatrix}
-1.7616\0.2384\1.0000\0\0\0
+1.7616\\0.2384\\1.0000\\0\\0\\0
 \end{bmatrix} \in \mathbb{R}^6
-]
+$$
 
-We have thus followed LatentMoE's core behavior of "doing routing/compute in (ℓ) and returning the final output to (d)." (source: computing in the latent space then returning to (d) per §2.2)
+We have thus followed LatentMoE's core behavior of "doing routing/compute in (ℓ) and returning the final output to $d$." (source: computing in the latent space then returning to $d$ per §2.2)
 
 ---
 
 ## 6) Step-by-step: intuition for Mamba-2's "constant state" (ultra-simplified SSM toy)
 
 Nemotron 3 explains that Mamba-2 stores **only a constant state** during generation. (source: §2.1)
-To show this intuitively, assume a toy recurrence with a single scalar state (s_t) (the real Mamba-2 has a more complex vector state).
+To show this intuitively, assume a toy recurrence with a single scalar state $s_t$ (the real Mamba-2 has a more complex vector state).
 
 - State update (example):
-  [
+  $$
   s_t = 0.5 s_{t-1} + 0.1 \cdot \text{sum}(h_t)
-  ]
+  $$
 - Output (example):
-  [
+  $$
   y_t = h_t + s_t
-  ]
+  $$
 
-With initial (s_0=0) and input hidden states fed in order
+With initial $s_0=0$ and input hidden states fed in order
 [
 h_1=[1,0,0,0,0,0],; h_2=[0,1,0,0,0,0],; h_3=[0,0,1,0,0,0]
 ]:
 
-- (t=1): (s_1=0.1), (y_1=[1.1,0.1,0.1,0.1,0.1,0.1])
-- (t=2): (s_2=0.15), (y_2=[0.15,1.15,0.15,0.15,0.15,0.15])
-- (t=3): (s_3=0.175), (y_3=[0.175,0.175,1.175,0.175,0.175,0.175])
+- (t=1): $s_1=0.1$, $y_1=[1.1,0.1,0.1,0.1,0.1,0.1]$
+- (t=2): $s_2=0.15$, $y_2=[0.15,1.15,0.15,0.15,0.15,0.15]$
+- (t=3): $s_3=0.175$, $y_3=[0.175,0.175,1.175,0.175,0.175,0.175]$
 
-The key point is that the memory that must be stored is (s_t) (constant size) (= it does not grow with length (T)). This intuition connects to the white paper's claim of a "constant state during generation." (source: §2.1)
+The key point is that the memory that must be stored is $s_t$ (constant size) (= it does not grow with length (T)). This intuition connects to the white paper's claim of a "constant state during generation." (source: §2.1)
 
 ## 7) (Optional) the role played when self-attention layers are included
 
@@ -641,8 +641,8 @@ Replacing (i.e., removing) LatentMoE with a **Standard MoE** lowers accuracy bro
 
 ### 1) The MoE bottleneck differs by "deployment mode" (source: §2.2)
 
-- In **latency-focused** settings, the cost of reading expert weights from memory dominates, and since the expert matrix is (d × m), the paper concludes that **reducing BW cost requires decreasing (d) or (m)**. (source: §2.2)
-- In **throughput-focused** settings, **all-to-all communication** for token dispatch/aggregate is the bottleneck, and it specifies that communication volume scales **linearly with (K) and (d)** and is independent of (m). (source: §2.2)
+- In **latency-focused** settings, the cost of reading expert weights from memory dominates, and since the expert matrix is (d × m), the paper concludes that **reducing BW cost requires decreasing $d$ or $m$**. (source: §2.2)
+- In **throughput-focused** settings, **all-to-all communication** for token dispatch/aggregate is the bottleneck, and it specifies that communication volume scales **linearly with $K$ and $d$** and is independent of $m$. (source: §2.2)
 
 $$
 \text{All-to-all comm volume} \propto K \cdot d \quad (\text{independent of } m)
@@ -651,13 +651,13 @@ $$
 
 ### 2) LatentMoE reduces the routed path from (d → ℓ), shrinking the "payload that directly feeds the bottleneck" (source: Fig.3, §2.2)
 
-- After projecting the token embedding from (d) to (ℓ < d), it **runs the experts only in the latent space** and projects back to (d). (source: §2.2)
+- After projecting the token embedding from $d$ to (ℓ < d), it **runs the experts only in the latent space** and projects back to $d$. (source: §2.2)
 - This reduces **per-expert weight load + all-to-all payload** by a factor of (d/ℓ), which the document writes as "typically about **4×**." (source: Fig.3)
 
 ### 3) The saved budget is reinvested in "nonlinear budget and expert diversity" (source: Fig.3, §2.2)
 
-- It states that the savings are used to scale **the number of experts (N)** and **top-(K) active experts (K)** by the same multiple (d/ℓ). (source: §2.2)
-- Per the document, the cost reduction from shrinking (ℓ) offsets the increase in (N) and (K), a structure that **keeps overall inference cost roughly constant while raising quality (accuracy per byte)**. (source: Fig.3)
+- It states that the savings are used to scale **the number of experts $N$** and **top-$K$ active experts $K$** by the same multiple (d/ℓ). (source: §2.2)
+- Per the document, the cost reduction from shrinking (ℓ) offsets the increase in $N$ and $K$, a structure that **keeps overall inference cost roughly constant while raising quality (accuracy per byte)**. (source: Fig.3)
 
 ### 4) Hence accuracy rises even at "the same active/total params and the same training tokens" (source: Tab.1)
 
