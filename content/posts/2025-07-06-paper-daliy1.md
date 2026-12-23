@@ -1,6 +1,5 @@
 ---
 categories:
-- 자전거정비
 - 일상
 date: "2025-07-06"
 tags:

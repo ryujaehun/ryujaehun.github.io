@@ -1,10 +1,10 @@
 ---
 categories:
-- NAS
-- ML
 - paper-review
+- model-architecture
 date: "2021-02-12"
-tags: null
+tags:
+- NAS
 title: 간단논문 정리 DARTS DIFFERENTIABLE ARCHITECTURE SEARCH (ICLR 2019)
 description: 'DARTS: DIFFERENTIABLE ARCHITECTURE SEARCH'
 ---

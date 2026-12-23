@@ -1,8 +1,7 @@
 ---
 categories:
-- compiler
-- ML
 - paper-review
+- compiler
 date: "2021-02-12"
 tags: null
 title: 논문 정리 Chameleon Adaptive Code Optimization for Expedited Deep Neural Network

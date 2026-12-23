@@ -1,6 +1,11 @@
 ---
 title: "LLM-Inference"
 aliases:
+  - /categories/efficient-llm/
+  - /categories/inference-acceleration/
+  - /categories/model-efficiency/
+  - /categories/model-optimization-and-acceleration/
+  - /categories/system-optimization/
   - /categories/llm-infernce/
 description: "LLM 추론을 빠르게, 싸게 만드는 방법을 다룬 논문 리뷰입니다. 추측 디코딩, KV 캐시 압축, 프롬프트 압축, 희소성 활용, 이기종 파이프라인 등을 다룹니다."
 ---
