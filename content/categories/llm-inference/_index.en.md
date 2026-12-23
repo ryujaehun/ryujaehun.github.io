@@ -1,7 +1,12 @@
 ---
 title: "LLM-Inference"
 aliases:
-  - /en/categories/llm-infernce/
+  - /categories/efficient-llm/
+  - /categories/inference-acceleration/
+  - /categories/model-efficiency/
+  - /categories/model-optimization-and-acceleration/
+  - /categories/system-optimization/
+  - /categories/llm-infernce/
 description: "Paper reviews on making LLM inference faster and cheaper: speculative decoding, KV cache compression, prompt compression, sparsity, and heterogeneous pipelines."
 ---
 

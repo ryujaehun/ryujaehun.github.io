@@ -1,10 +1,12 @@
 ---
 categories:
-- python
+- linux
 date: '2021-02-12'
 description: 스크립트를 쓸 때마다 다시 찾게 되는 파이썬 패턴들을 모아 둔 메모입니다.
 slug: 자주쓰는-파이썬-스크립트-패턴
 title: 자주쓰는 파이썬 스크립트 패턴
+tags:
+- Python
 ---
 
 개인적으로 shell보다는 python를 자주 사용하기 때문에 자주 사용하는 패턴들을 간단하게 정리
