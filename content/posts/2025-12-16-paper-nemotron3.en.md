@@ -235,11 +235,9 @@ Additionally, for code sequences (**1M+ tokens**), it presents in a figure the t
 <details markdown="block">
 <summary>▶️<strong>Click to expand</strong></summary>
 
-## Prompt 1.1.1 (Research Gap)
+## Research Gap
 
-```
-Analyze the paper's 'Introduction' and 'Related Work' sections to explain the core research gap(s), decisive limitations of prior work, or open questions this study explicitly sets out to address. Summarize what the state of the art was at the time of publication, as the authors describe it.
-```
+> Question: Analyze the paper's 'Introduction' and 'Related Work' sections to explain the core research gap(s), decisive limitations of prior work, or open questions this study explicitly sets out to address. Summarize what the state of the art was at the time of publication, as the authors describe it.
 
 The core gap Nemotron 3 targets is an "**open** model design that, while maintaining high accuracy on **agentic/reasoning workloads**, simultaneously solves (1) the **KV-cache/attention cost** at inference, (2) the **memory-bandwidth and all-to-all bottleneck of MoE**, (3) **RoPE-based long-context extension fragility**, and (4) the **staged-training instability of RL post-training (capability collapse, reward hacking)**." (source: §1, §2.1, §2.2, §2.5, §2.6)
 
@@ -315,19 +313,15 @@ The SOTA reference this white paper sets is summarized as "**accuracy and throug
 - "Accuracy" is shown through multiple benchmark bar charts and tables, but **fully specifying identical prompt/decoding settings** is deferred outside this white paper's scope ("see the technical report"). (source: Fig.2 caption)
 - The strength at 1M context is quantified on the basis of RULER (e.g., Nemotron-3-Nano-30B-A3B-Base 54.19 at 1M vs Nemotron-Nano-12B-v2-Base 23.43), and **extrapolation to task generalization (e.g., real RAG or whole-codebase edits)** needs further evidence. (source: Tab.3)
 
-## Prompt 1.1.2 (Central Hypothesis)
+## Central Hypothesis
 
-```
-What is this paper's central hypothesis or core claim? State it in one clear, concise sentence in a form like: 'The authors hypothesize that by using [proposed technique] they can achieve [specific result] that overcomes [existing limitation].'
-```
+> Question: What is this paper's central hypothesis or core claim? State it in one clear, concise sentence in a form like: 'The authors hypothesize that by using [proposed technique] they can achieve [specific result] that overcomes [existing limitation].'
 
 - The authors hypothesize that by using a **Mamba-2-based hybrid architecture (a few Attention layers + MoE/LatentMoE)** they can simultaneously mitigate the **KV-cache/Attention cost of conventional Transformer-MoE, the MoE all-to-all communication and memory bottleneck, and RoPE-based long-context extension fragility**, thereby improving the **accuracy–inference-throughput frontier at 1M-token context**. (source: §1, §2.1, §2.2, §2.5, Fig.2)
 
-## Prompt 1.2.1 (Identifying Originality)
+## Identifying Originality
 
-```
-Based on the full paper, list the 1-3 most important and original contributions as distinct items. Clearly classify each as a new architectural component, a new training technique, a new theoretical insight, a new dataset, or a novel application of an existing method.
-```
+> Question: Based on the full paper, list the 1-3 most important and original contributions as distinct items. Clearly classify each as a new architectural component, a new training technique, a new theoretical insight, a new dataset, or a novel application of an existing method.
 
 ## Three original contributions (based on the full paper)
 
@@ -337,11 +331,9 @@ Based on the full paper, list the 1-3 most important and original contributions 
 | 2 | **LatentMoE**                                                      | New architectural component + new theoretical insight | Building on a per-deployment-mode bottleneck analysis ("in latency mode the MoE bottleneck is **memory BW**, in throughput mode it is **all-to-all communication**"), it proposes a structure that reduces the routed path to a **latent dimension (ℓ)** to cut **communication and weight load** together. (source: §2.2, Fig.3) | Routed parameter loads and all-to-all traffic are reduced by **(d/ℓ)**, stated in the document as **typically about 4×**. (source: Fig.3) The savings are used to scale the number of experts to **(N' = N · d/ℓ)** and top-K to **(K' = K · d/ℓ)**. (source: §2.2) As a concrete example, Standard MoE is set to **d=4096, total experts=128, active=6** and LatentMoE to **ℓ=1024, total experts=512, active=22**. (source: Tab.1) Under identical conditions (**~8B active / ~73B total params, trained on 1T tokens**), LatentMoE reports superiority on several aggregated benchmarks (e.g., MMLU-Pro **48.30→52.87**, MMLU **70.10→72.11**). (source: Tab.1) |
 | 3 | **Multi-environment RL post-training (joint training) + efficient RL systems design** | New training technique          | Relative to past "task-wise staged RL," it places at the center a strategy of **jointly training diverse RL environments—math/coding/tool use/long context—in a single RL run**, claiming this is **more stable and less prone to reward hacking**. (source: §2.6, Fig.7) | It states that **training-inference decoupling (asynchronous RL)** and **multi-token prediction (MTP)-based rollout acceleration** are used for rollout efficiency. (source: §2.6) For training stabilization it describes using **GRPO (Shao et al., 2024) + masked importance sampling**. (source: §2.6) It also mentions **NeMo-RL (Apache 2.0)** and **NeMo-Gym** as the post-training stack. (source: §2.6)                                                                                                                                                                                                                                  |
 
-## Prompt 1.2.2 (Strengths from the Authors' Perspective)
+## Strengths from the Authors' Perspective
 
-```
-From the authors' perspective, why is their approach superior to previous methods? Quote or clearly explain the key arguments they use to support the originality and strengths of their work.
-```
+> Question: From the authors' perspective, why is their approach superior to previous methods? Quote or clearly explain the key arguments they use to support the originality and strengths of their work.
 
 ## Summary of key strengths from the authors' perspective
 
@@ -403,11 +395,9 @@ The authors state they will release the model weights, a **10T+ token dataset**,
 
 **Secure tokens/s through the hybrid (attention minimization), raise quality by cutting the MoE bottleneck by (d/ℓ) with LatentMoE, and cover the end-to-end real-world needs of agentic/reasoning through 1M context + simultaneous multi-environment RL + budget control** — this is the authors' "superiority" narrative. (source: §1, §2.1, §2.2, §2.5, §2.6, §2.7, Fig.2, Fig.3, Tab.1, Tab.3)
 
-## Prompt 1.3.1 (Step-by-Step Algorithm Explanation)
+## Step-by-Step Algorithm Explanation
 
-```
-Explain the core algorithm, model architecture, or main methodology step by step. Assume the reader is a graduate student in AI. In particular, create a very simple example (toy example) and sample input—such as a simple sentence, a 3×3 pixel image, or a small state space—and show through the example how the input is transformed into output at each step. Define every key term and variable the moment it appears.
-```
+> Question: Explain the core algorithm, model architecture, or main methodology step by step. Assume the reader is a graduate student in AI. In particular, create a very simple example (toy example) and sample input—such as a simple sentence, a 3×3 pixel image, or a small state space—and show through the example how the input is transformed into output at each step. Define every key term and variable the moment it appears.
 
 Nemotron 3's "core methodology" combines **(A) a hybrid layer pattern that mainly interleaves MoE ↔ Mamba-2 and keeps only a few self-attention layers** with **(B) an MoE redesign—LatentMoE—that reduces the routed path to a latent dimension (ℓ), cutting all-to-all/weight load by a factor of (d/ℓ)**. (source: §2.1, Fig.1) (source: §2.2, Fig.3)
 
@@ -615,11 +605,9 @@ The key point is that the memory that must be stored is $s_t$ (constant size) (=
 
 Nemotron 3 states that it includes only a "few" self-attention layers, positioning attention as a component that provides **high-fidelity all-to-all information routing**. (source: §2.1)
 
-## Prompt 1.3.2 (Identifying the 'Secret Weapon')
+## Identifying the 'Secret Weapon'
 
-```
-Choose one core component and present a table of Δ(metric) under removal/replacement/scale changes, and explain the mechanism for why that change occurs (e.g., gating load balance, rotary vs ALiBi, sparse-attn half-window replacement).
-```
+> Question: Choose one core component and present a table of Δ(metric) under removal/replacement/scale changes, and explain the mechanism for why that change occurs (e.g., gating load balance, rotary vs ALiBi, sparse-attn half-window replacement).
 
 ## 'Secret weapon' chosen: **LatentMoE** (source: §2.2, Fig.3)
 
@@ -667,11 +655,10 @@ $$
 
 Note: an additional ablation of "scale changes (changing ℓ)" is not directly given numerically in the document. (source: within the scope of §2.2/Tab.1)
 
-## Prompt 1.4.1 (Analyzing Key Results)
+## Analyzing Key Results
 
-```
-Analyze the key results, including the tables/figures in 'Experiments' or 'Results'. What are the core performance metrics? On which benchmarks were they reported? Summarize the results the authors emphasize most as evidence of success.
-```
+> Question: Analyze the key results, including the tables/figures in 'Experiments' or 'Results'. What are the core performance metrics? On which benchmarks were they reported? Summarize the results the authors emphasize most as evidence of success.
+
 ## Key Takeaways
 
 - **Hybrid MoE (Nemotron-3-Nano-30B-A3B)** achieves **3.3× output throughput** over a comparable Transformer-MoE while holding **accuracy superiority (6/7)** on key agentic/reasoning benchmarks. (source: Fig.2)
@@ -770,11 +757,9 @@ On repository-level code sequences (>1M tokens), as token position grows, the cu
 - In downstream evaluation, the accuracy trajectory of the NVFP4-trained model is shown to **closely track** BF16 (evaluation performed in BF16). (source: Fig.5)
 - In addition, a recipe that keeps certain "sensitive layers" at high precision is described as improving train/val loss. (source: §2.4, Fig.4)
 
-## Prompt 1.4.2 (Critical Comparison)
+## Critical Comparison
 
-```
-Compared with the main baselines and SOTA models mentioned in the paper, how does the proposed method perform? Identify the specific comparison point that most strongly supports the claim of superiority. Conversely, if there are results it did not surpass or where improvement was marginal, summarize why.
-```
+> Question: Compared with the main baselines and SOTA models mentioned in the paper, how does the proposed method perform? Identify the specific comparison point that most strongly supports the claim of superiority. Conversely, if there are results it did not surpass or where improvement was marginal, summarize why.
 
 ## 1.4.2 Critical comparison: performance positioning against baselines/SOTA
 
@@ -842,11 +827,9 @@ RULER is also covered in Fig.2, but the paper presents a clearer **per-length (1
 - As counterexample/caveat, **GPT-OSS is shown higher on AIME25**, so reading it as a "fixed-highest-accuracy" model would be wrong. (source: Fig.2)
 - For long context, Tab.3 clearly shows the two-sidedness: **strong at 1M extrapolation (54.19), but the dense hybrid is higher at short context (85.13 at 128k)**. (source: Tab.3)
 
-## Prompt 1.5.1 (Stated Limitations and Potential Limitations)
+## Stated Limitations and Potential Limitations
 
-```
-What limitations/weaknesses/failure cases do the authors explicitly acknowledge? Based on your analysis, what do you see as potential limitations (strong assumptions, scalability, computational cost, generalization limits, social impact, etc.)?
-```
+> Question: What limitations/weaknesses/failure cases do the authors explicitly acknowledge? Based on your analysis, what do you see as potential limitations (strong assumptions, scalability, computational cost, generalization limits, social impact, etc.)?
 
 ## 1.5.1 Stated limitations and potential limitations
 
@@ -884,11 +867,9 @@ The limitations that the Nemotron 3 white paper **directly exposes** are (1) **t
 
 - This white paper does not systematically address "safety/social-impact"-type limitations (bias, harm, misuse, etc.) in a dedicated section (i.e., that aspect is hard to assess from this document alone). (source: document organization centered on §1–§3)
 
-## Prompt 1.5.2 (Future Research Trajectory)
+## Future Research Trajectory
 
-```
-What future research directions do the authors propose? In light of the limitations, propose reasonable next steps or alternative directions.
-```
+> Question: What future research directions do the authors propose? In light of the limitations, propose reasonable next steps or alternative directions.
 
 ## Conclusion
 
