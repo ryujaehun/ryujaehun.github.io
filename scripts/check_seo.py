@@ -21,6 +21,7 @@ class Head(HTMLParser):
         self.scripts = []
         self.script = None
         self.refresh = False
+        self.pagination = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -33,6 +34,8 @@ class Head(HTMLParser):
             self.alternates.append(attrs)
         if tag == 'link' and attrs.get('rel') == 'alternate' and attrs.get('type') == 'application/rss+xml':
             self.rss_discovery.append(attrs.get('href', ''))
+        if tag == 'nav' and 'pagination' in (attrs.get('class') or '').split():
+            self.pagination = True
         if tag == 'footer':
             self.in_footer = True
         if tag == 'a' and self.in_footer:
@@ -98,6 +101,10 @@ def check(root, base_url):
         route = relative[:-10] if relative.endswith('index.html') else relative
         expected = urljoin(base_url, quote(route, safe='/'))
         documents[unquote(expected)] = parser
+        # Reading .Paginator in a template that lists everything still emits
+        # /page/N/ URLs, each an identical copy of the first page.
+        if re.search(r'(^|/)page/\d+/$', route) and not parser.pagination:
+            errors.append(f'{relative}: paginated URL without page navigation')
         if len(parser.canonicals) != 1 or unquote(parser.canonicals[0]) != unquote(expected):
             errors.append(f'{relative}: canonical must identify this page ({expected})')
         if unquote(parser.meta.get('og:url', '')) != unquote(expected):

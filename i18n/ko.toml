@@ -1,0 +1,5 @@
+# 테마 문구 중 바꿀 것만 둔다. 나머지는 themes/hugo-narrow/i18n/ko.toml 을 쓴다.
+# 원본은 "204페이지" 라서 글 수가 쪽수처럼 읽혔다.
+[list]
+    [list.pages]
+        other = "{{ .count }}개"

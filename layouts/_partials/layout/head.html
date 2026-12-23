@@ -22,14 +22,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
 {{- $pageSuffix := "" -}}
-{{- if in (slice "section" "taxonomy" "term") .Kind -}}
-  {{- with .Paginator -}}
-    {{- if gt .PageNumber 1 -}}
-      {{- if eq $.Language.Lang "ko" -}}
-        {{- $pageSuffix = printf " (%d쪽)" .PageNumber -}}
-      {{- else -}}
-        {{- $pageSuffix = printf " (page %d)" .PageNumber -}}
-      {{- end -}}
+{{- with partial "helpers/paginator.html" . -}}
+  {{- if gt .PageNumber 1 -}}
+    {{- if eq $.Language.Lang "ko" -}}
+      {{- $pageSuffix = printf " (%d쪽)" .PageNumber -}}
+    {{- else -}}
+      {{- $pageSuffix = printf " (page %d)" .PageNumber -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

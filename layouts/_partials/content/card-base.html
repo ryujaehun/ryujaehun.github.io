@@ -4,6 +4,9 @@
 
 {{ $page := .page }}
 
+{{/* 목록 페이지에서는 h1 바로 아래라 h2, 홈에서는 "최근 글"(h2) 아래라 h3. */}}
+{{- $heading := cond page.IsHome "h3" "h2" -}}
+
 {{/* 使用通用图片处理器仅生成真实设置的cover图的URL */}}
 {{- $coverImage := "" -}}
 {{- if $page.Params.cover -}}
@@ -46,11 +49,9 @@
       <!-- 文章内容区域 -->
       <div class="flex flex-1 flex-col justify-center gap-4 p-6">
         <!-- 文章标题 -->
-        <h3
-          class="text-foreground group-hover:text-primary text-xl leading-tight font-bold transition-colors duration-200"
-        >
+        {{ printf `<%s class="text-foreground group-hover:text-primary text-xl leading-tight font-bold transition-colors duration-200">` $heading | safeHTML }}
           {{ $page.Title }}
-        </h3>
+        {{ printf "</%s>" $heading | safeHTML }}
 
         <!-- 文章摘要 -->
         {{ if $summaryContent }}
