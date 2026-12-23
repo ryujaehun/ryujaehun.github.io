@@ -4,7 +4,7 @@
 
 ## 요구사항
 
-- Hugo **extended** 0.165.0 이상 (`hugo.yaml`의 `module.hugoVersion.min`과 GitHub Actions가 같은 버전을 사용합니다)
+- Hugo **extended** 0.165.0 이상 (`hugo.yaml`의 `module.hugoVersion.min`). GitHub Actions는 0.172.4로 배포합니다 (`.github/actions/setup-hugo`)
 - 별도 Node/Sass 툴체인은 필요 없습니다. 테마가 컴파일된 CSS(`assets/css/compiled.css`)를 커밋해 배포합니다.
 
 ## 시작하기
