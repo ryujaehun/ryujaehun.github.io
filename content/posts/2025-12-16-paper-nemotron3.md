@@ -361,55 +361,55 @@ Nemotron 3의 우월성 논거는 (1) **Hybrid Mamba-Transformer MoE** 로 self-
 
 ## 저자들이 제시하는 “우월한 이유”의 핵심 논거
 
-### 1) 추론 효율: KV-cache가 커지는 self-attention을 최소화하고 Mamba-2를 주 경로로 사용 **
+### 1) 추론 효율: KV-cache가 커지는 self-attention을 최소화하고 Mamba-2를 주 경로로 사용
 
 Nemotron 3는 MoE 층을 “비싼 self-attention”과 촘촘히 섞는 대신, MoE를 주로 **Mamba-2** 와 interleave하고 attention 층은 “select few”만 둔다고 명시한다. (근거: §2.1, Fig.1)  
 이 설계 선택의 근거로, self-attention은 생성 중 **선형으로 증가하는 KV-cache** 를 매 토큰 참조해야 하지만, Mamba-2는 생성 중 **constant state** 만 저장하면 된다고 대비한다. (근거: §2.1) 
 그 결과로 Nemotron-3-Nano-30B-A3B는 (ISL/OSL=8k/16k 설정에서) Qwen3-30B-A3B 대비 **3.3× 상대 throughput (output tokens/s/GPU)** 를 제시하면서도, reasoning 및 1M long-context(RULER@1M)에서 SOTA급 정확도를 달성한다고 주장한다. (근거: Fig.2, §2.1)  
 
-### 2) MoE의 “배포 모드별 병목”을 정면으로 모델 설계에 반영 **
+### 2) MoE의 “배포 모드별 병목”을 정면으로 모델 설계에 반영
 
 저자들은 MoE가 latency 중심에서는 **메모리 BW-bound(가중치 read 지배)** 이고, throughput 중심에서는 **all-to-all 통신(토큰 dispatch/aggregate)** 이 병목이라고 분해한다. (근거: §2.2) 
 또한 all-to-all 통신량이 **top-K active experts (K)** 와 **hidden dim (d)** 에 선형 비례한다고 명시해, “품질 향상(더 큰 (K))”이 곧 “통신 병목 악화”로 직결됨을 논거로 삼는다. (근거: §2.2)  
 
-### 3) LatentMoE: MoE all-to-all/weight load를 (d/\ell) 배 줄이고 그 예산을 품질로 재투자 **
+### 3) LatentMoE: MoE all-to-all/weight load를 (d/\ell) 배 줄이고 그 예산을 품질로 재투자
 
 LatentMoE는 routed 경로를 latent dim $(\ell < d)$로 옮겨 **routed parameter loads + all-to-all traffic** 를 **$(d/\ell)$ 배(통상 약 4×)** 절감한다고 주장한다. (근거: Fig.3, §2.2)  
 절감된 예산으로 experts 수를 $(N' = N \cdot d/\ell)$, top-K를 $(K' = K \cdot d/\ell)$로 키워 **accuracy per byte** 를 개선하되, 전체 추론 비용은 대략 일정하게 유지한다고 설명한다. (근거: §2.2, Fig.3)  
 구체 설정 예로 Standard MoE는 **(d=4096), experts=128, active=6** 이고 LatentMoE는 **$(\ell=1024)$, experts=512, active=22** 로 제시한다. (근거: §2.2) 
 동일 조건(Active $(\approx)$ 8B params, Total $(\approx)$ 73B params, 학습 **1T tokens** )에서 LatentMoE가 Standard MoE 대비 MMLU-Pro **48.30%→52.87%**, MMLU **70.10%→72.11%** 등으로 일관되게 우수하다고 보고한다. (근거: Tab.1)  
 
-### 4) 1M tokens 장문 컨텍스트: RoPE OOD 문제를 구조적으로 회피하고 “graceful degradation”을 강조 **
+### 4) 1M tokens 장문 컨텍스트: RoPE OOD 문제를 구조적으로 회피하고 “graceful degradation”을 강조
 
 Nemotron 3는 agentic reasoning을 위해 **최대 1M tokens 컨텍스트** 지원을 핵심 목표로 명시한다. (근거: §1, §2.5)  
 저자들은 RoPE가 “학습 길이 밖으로 컨텍스트를 확장할 때의 known hurdle”이라고 두고, Mamba가 implicit positional info를 제공하므로 **attention layer에서 RoPE를 쓰지 않아 OOD RoPE 이슈를 겪지 않는다** 고 주장한다. (근거: §2.5) 
 학습/후처리로는 CPT **512k tokens**, SFT **256k tokens**, RL의 long-context env 입력 **최대 32k tokens** 를 포함했다고 서술한다. (근거: §2.5) 
 RULER 기준으로 Nemotron-3-Nano-30B-A3B-Base는 1M에서 **54.19**, Nemotron-Nano-12B-v2-Base는 1M에서 **23.43** 을 제시하며, 전자는 512k→1M에서 **graceful degradation**, 후자는 **abrupt dropoff** 라고 해석한다. (근거: Tab.3) 
 
-### 5) Post-training(RL): staged RL의 부작용(능력 저하/보상 해킹)을 “동시 멀티환경 RL”로 완화 **
+### 5) Post-training(RL): staged RL의 부작용(능력 저하/보상 해킹)을 “동시 멀티환경 RL”로 완화
 
 저자들은 과거 모델에서 task별로 RL을 분리한 staged training을 했고, 이것이 **reward hacking** 및 일부 능력 **degradation**으로 이어질 수 있다고 명시한다. (근거: §2.6) 
 Nemotron 3는 수학·과학 추론, 경쟁 코딩, instruction following, SW engineering, search, chat, tool use, long context 등 **다양한 RL 환경을 단일 RL 런에서 동시 학습** 하며, 이를 **더 안정적이고 reward hacking에 덜 취약** 하다고 주장한다. (근거: §2.6, Fig.7) 
 대규모 rollout을 위해 **async RL(훈련-추론 분리)** 과 **MTP 기반 rollout 가속**, 그리고 안정화를 위한 **GRPO + masked importance sampling** 을 사용한다고 기술한다. (근거: §2.6) 
 
-### 6) MTP: “정확도 소폭 상승 + 추론 가속(특히 speculative decoding)”을 동시에 가져오는 레버리지 **
+### 6) MTP: “정확도 소폭 상승 + 추론 가속(특히 speculative decoding)”을 동시에 가져오는 레버리지
 
 저자들은 MTP가 정확도와 추론 효율 모두에 효과적이며, speculative decoding에서 별도의 draft model 없이도 가속 이점을 준다고 정리한다. (근거: §2.3) 
 Ablation(8B active transformer MoE base)에서 MTP가 벤치마크 평균 **약 2.4%** 개선을 보고하며, 예로 MMLU(5-shot)는 **70.06%→71.26%**, GSM8K(8-shot)는 **82.49%→84.46%** 를 제시한다. (근거: §2.3, Tab.2)  
 또한 “lightweight MTP module”이 첫 2개 예측 토큰에서 **약 97% acceptance** 를 보였다고 서술하며, 이를 긴 문장 생성 및 batch-size=1 시나리오의 지연 개선 근거로 든다. (근거: §2.3) 
 
-### 7) 제품성: inference-time reasoning budget control로 “정확도↔효율” 트레이드오프를 노출 **
+### 7) 제품성: inference-time reasoning budget control로 “정확도↔효율” 트레이드오프를 노출
 
 Nemotron 3는 “thinking trace에 사용할 최대 토큰 수”를 유저가 지정하고, 예산 도달 시 `</think>` 를 append해 다음 생성으로 넘어가는 **inference-time budget control** 을 지원한다고 설명한다. (근거: §2.7) 
 이 기능은 추론 예산에 따른 정확도–효율 트레이드오프를 Figure로 제시한다. (근거: Fig.8) 
 
-### 8) 공개성: “오픈”을 차별점으로 명시 **
+### 8) 공개성: “오픈”을 차별점으로 명시
 
 저자들은 모델 가중치, **10T+ tokens 데이터셋**, 학습 레시피를 릴리즈하겠다고 명시하며, 이를 “open and transparent”의 근거로 내세운다. (근거: §1) 
 
 ---
 
-##  저자들이 암묵적으로 만드는 ‘종합 논리’ 한 줄로 정리 **
+##  저자들이 암묵적으로 만드는 ‘종합 논리’ 한 줄로 정리
 
 **Hybrid(Attention 최소화)로 tokens/s를 확보하고, LatentMoE로 MoE 병목을 (d/\ell) 만큼 줄여 품질을 올리며, 1M 컨텍스트 + 동시 멀티환경 RL + 예산 제어로 agentic/reasoning 실사용 요구를 end-to-end로 커버한다** 는 것이 저자들의 “우월성” 서사다. (근거: §1, §2.1, §2.2, §2.5, §2.6, §2.7, Fig.2, Fig.3, Tab.1, Tab.3)     
 

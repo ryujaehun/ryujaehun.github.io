@@ -135,8 +135,8 @@ description: '덕분에 연구·서비스 양 측면에서 1 M+ 컨텍스트 기
 ## 한눈에 보는 결론 — 연구 공백 & 최신 기술 요약
 
 * **연구 공백 1 : “생각(Thinking)·멀티모달·100 만 토큰 롱컨텍스트·툴 사용”을 *한 모델*에 동시에 담은 사례가 없었다.** 기존 GPT-4, Claude 4, Gemini 1.5 Pro 등은 길어야 128 k 컨텍스트·텍스트/이미지 이해 수준에 머물렀고, 추론 강화를 위한 “Thinking”을 별도 파이프라인으로만 지원했다.
-* **연구 공백 2 : 고성능을 유지하며 *비용-지연* Pareto Frontier를 확장할 방법이 부족했다.<strong> Flash-Lite\~Pro까지 단일 아키텍처로 </strong>출력 250 \~ 300 tokens/s**, 가격도 1.5 세대 대비 <strong>평균 35 %↓</strong>로 줄인 사례가 없었다.
-* **연구 공백 3 : 1 M+ 컨텍스트에서 *안정적 MoE 학습*과 *안전성*을 동시에 달성한 선행 연구가 전무.<strong> Gemini 2.5는 TPU v5p 8960-chip pod에서 새로운 slice-elasticity·SDC 정책으로 </strong>훈련 손실 0.25 %만 리플레이**하며 안정성을 증명.
+* <strong>연구 공백 2 : 고성능을 유지하며 *비용-지연* Pareto Frontier를 확장할 방법이 부족했다.</strong> Flash-Lite\~Pro까지 단일 아키텍처로 <strong>출력 250 \~ 300 tokens/s</strong>, 가격도 1.5 세대 대비 <strong>평균 35 %↓</strong>로 줄인 사례가 없었다.
+* <strong>연구 공백 3 : 1 M+ 컨텍스트에서 *안정적 MoE 학습*과 *안전성*을 동시에 달성한 선행 연구가 전무.</strong> Gemini 2.5는 TPU v5p 8960-chip pod에서 새로운 slice-elasticity·SDC 정책으로 <strong>훈련 손실 0.25 %만 리플레이</strong>하며 안정성을 증명.
 
 ---
 
@@ -181,7 +181,7 @@ description: '덕분에 연구·서비스 양 측면에서 1 M+ 컨텍스트 기
 "이 논문의 중심 가설(central hypothesis) 또는 핵심 주장은 무엇인가? '저자들은 [제안 기법]을 사용함으로써 [기존 한계점]을 극복하는 [구체적 결과]를 달성할 수 있다고 가정한다'와 같은 형식으로, 명확하고 간결한 한 문장으로 서술해 줘."
 ```
 
-저자들은 \*\*TPUv5p에서 slice-granularity elasticity·Split-Phase SDC 탐지로 안정화한 초대형 Sparse MoE 아키텍처와 RL-기반 “Thinking” 추론을 결합함으로써, 기존 LLM이 직면한 128 k 컨텍스트·높은 지연·멀티모달 제한을 극복하고도 1 M 토큰 입력에서 LOFT 정확도 69.8 %, 출력 300 tokens/s, API 비용 35 % 절감의 최첨단 성능을 달성할 수 있다고 가정한다 .
+저자들은 TPUv5p에서 slice-granularity elasticity·Split-Phase SDC 탐지로 안정화한 초대형 Sparse MoE 아키텍처와 RL-기반 “Thinking” 추론을 결합함으로써, 기존 LLM이 직면한 128 k 컨텍스트·높은 지연·멀티모달 제한을 극복하고도 1 M 토큰 입력에서 LOFT 정확도 69.8 %, 출력 300 tokens/s, API 비용 35 % 절감의 최첨단 성능을 달성할 수 있다고 가정한다 .
 
 
 ## 프롬프트 1.2.1 (독창성 식별)
@@ -221,7 +221,7 @@ description: '덕분에 연구·서비스 양 측면에서 1 M+ 컨텍스트 기
 "저자들의 관점에서, 자신들의 접근법이 이전 방법들보다 우월한 이유는 무엇인가? 그들이 자신들의 연구가 지닌 독창성과 강점을 뒷받침하기 위해 사용하는 핵심 논거를 인용하거나 알기 쉽게 설명해 줘."
 ```
 
-<strong>한 문장 결론 ― 저자들은 “1 M 토큰-멀티모달 MoE + TPUv5p ‘slice-elastic’ 학습 + Flash 계열 고속·저비용 서빙” 세 축을 결합해, </strong>성능·지연·비용·안정성·입력길이**에서 기존 SOTA를 동시에 앞선다고 주장한다.**
+<strong>한 문장 결론 ― 저자들은 “1 M 토큰-멀티모달 MoE + TPUv5p ‘slice-elastic’ 학습 + Flash 계열 고속·저비용 서빙” 세 축을 결합해, 성능·지연·비용·안정성·입력길이에서 기존 SOTA를 동시에 앞선다고 주장한다.</strong>
 
 ---
 
@@ -353,7 +353,7 @@ T3: ")"
 1. **초대형 Sparse-MoE 훈련의 최대 병목 = ‘싱글포인트 다운타임’**
    *MoE*는 전문가 수(256 × 3.2 B params)가 어마어마해 **8960 칩 전부가 동시 가동**돼야 step sync가 가능하다. 한두 칩만 죽어도 전 팟이 멈추는 기존 방식으론 *수 분\~수 시간*이 증발.
 
-2. <strong>Slice-Elasticity → “고장 → 복구”를 </strong>분<strong> 단위 → </strong>초<strong> 단위</strong>로 단축\*\*
+2. <strong>Slice-Elasticity → “고장 → 복구”를 분 단위 → 초 단위로 단축</strong>
 
    * 논문 실험에서 **장애 발생 다수/시간** 수준에도 **0.25 %** step만 리플레이, 전체 학습 시간의 **93.4 %가 순수 TPU 계산**으로 유지됨 .
    * 덕분에 1 M 토큰·멀티모달 MoE를 **예산 내 완주**할 수 있었고, LOFT-1M 69.8 %, VideoMME 84 % 같은 결과가 가능해졌다.
