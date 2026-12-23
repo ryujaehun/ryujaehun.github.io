@@ -6239,6 +6239,56 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2611.37952": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 5,
+   "warnings": []
+  },
+  "categories": [
+   "cs.AI",
+   "cs.CL"
+  ],
+  "draft_path": "content/posts/2026-12-23-paper-2611.37952v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-23",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "long context"
+   ],
+   "core": [
+    "sparse attention"
+   ],
+   "systems": [
+    "sparsity"
+   ],
+   "weak": [
+    "efficiency"
+   ]
+  },
+  "materialized_at": "2026-12-23",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "score": 0.5621,
+  "slug": "paper-2611-37952v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-23",
+  "summary_cost_usd": null,
+  "summary_model": "claude-opus-5-6",
+  "title": "Native Position Reindexing for Sparse Attention",
+  "translation": {
+   "completed_at": "2026-12-23",
+   "model": "claude-opus-5-6",
+   "status": "completed"
+  },
+  "version": "v1"
+ },
  "2611.39519": {
   "assets": {
    "figures": [
