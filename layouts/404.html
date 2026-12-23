@@ -1,0 +1,32 @@
+{{/* GitHub Pages 는 /en/ 아래 주소에도 루트의 404.html 하나만 내보낸다. 그래서 두 언어를 함께 적는다. */}}
+{{ define "main" }}
+  <div class="flex min-h-[60vh] flex-col items-center justify-center text-center">
+    <div class="mb-8">
+      <div class="text-primary text-9xl font-bold opacity-20">404</div>
+    </div>
+
+    <h1 class="text-foreground mb-4 text-4xl font-bold md:text-5xl">페이지를 찾을 수 없습니다</h1>
+
+    <p class="text-muted-foreground mb-8 max-w-md text-lg">
+      주소가 바뀌었거나 삭제된 글입니다.<br />
+      <span lang="en">This page does not exist or has moved.</span>
+    </p>
+
+    <div class="flex flex-col gap-4 sm:flex-row">
+      <a
+        href="{{ `/` | relLangURL }}"
+        class="bg-primary text-primary-foreground hover:bg-primary/90 focus:ring-primary/20 inline-flex items-center gap-2 rounded-lg px-6 py-3 font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 focus:ring-2 focus:outline-none"
+      >
+        {{ partial "features/icon.html" (dict "name" "home" "size" "sm" "ariaLabel" "Home") }}
+        <span>{{ T "nav.backHome" }}</span>
+      </a>
+      <a
+        href="{{ `/posts/` | relLangURL }}"
+        class="border-border bg-background text-foreground hover:bg-primary/10 border focus:ring-primary/20 inline-flex items-center gap-2 rounded-lg px-6 py-3 font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 focus:ring-2 focus:outline-none"
+      >
+        {{ partial "features/icon.html" (dict "name" "archive" "size" "sm" "ariaLabel" "") }}
+        <span>전체 글</span>
+      </a>
+    </div>
+  </div>
+{{ end }}

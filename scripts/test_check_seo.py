@@ -55,6 +55,11 @@ class SearchMetadataTests(unittest.TestCase):
         path.write_text(path.read_text().replace('&lt;p&gt;Final finding.&lt;/p&gt;', ''))
         self.assertTrue(any('full HTML body' in error for error in self.errors()))
 
+    def test_feed_may_omit_button_labels(self):
+        path = self.root / 'posts/example/index.html'
+        path.write_text(path.read_text().replace('<h2>Heading</h2>', '<h2>Heading</h2><button>Copy</button>'))
+        self.assertEqual([], self.errors())
+
     def test_english_rss_footer_targets_english_feed(self):
         for route in ('en/', 'en/posts/example/'):
             path = self.root / route / 'index.html'

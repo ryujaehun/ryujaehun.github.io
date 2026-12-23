@@ -58,6 +58,9 @@ class Head(HTMLParser):
 
 
 class BodyText(HTMLParser):
+    # Button labels (copy, collapse) are page controls, so feeds leave them out.
+    SKIPPED = ('script', 'style', 'button')
+
     def __init__(self, article_only=False):
         super().__init__()
         self.article_only = article_only
@@ -68,13 +71,13 @@ class BodyText(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == 'article' and 'prose' in dict(attrs).get('class', '').split():
             self.inside = True
-        if tag in ('script', 'style'):
+        if tag in self.SKIPPED:
             self.hidden += 1
 
     def handle_endtag(self, tag):
         if tag == 'article' and self.article_only:
             self.inside = False
-        if tag in ('script', 'style'):
+        if tag in self.SKIPPED:
             self.hidden = max(0, self.hidden - 1)
 
     def handle_data(self, data):
