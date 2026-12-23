@@ -491,7 +491,7 @@
     for (const record of records) {
       const content = bodies?.get(record.permalink);
       const score = scoreRecord(record, keywords, content);
-      if (score >= 0) results.push({ ...record, content, keywords, score });
+      if (score >= 0) results.push({ ...record, keywords, score });
     }
     return results.sort((left, right) => right.score - left.score);
   }
@@ -536,7 +536,7 @@
     const summary = document.createElement("p");
     summary.className = "text-muted-foreground line-clamp-2 text-sm";
     summary.appendChild(
-      createExcerptFragment(result.summary || result.content || "", result.keywords, 140)
+      createExcerptFragment(result.summary || "", result.keywords, 140)
     );
 
     const meta = document.createElement("div");

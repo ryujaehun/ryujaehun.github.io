@@ -8,7 +8,7 @@ tags:
 - FlashAttention
 - Long Context Inference
 title: "[Paper Review] Helix Parallelism: Rethinking Sharding Strategies for Interactive Multi-Million-Token LLM Decoding"
-cover : https://www.storagereview.com/wp-content/uploads/2025/07/image2-2-png-e1752234784623.webp
+cover : /assets/images/covers/helix.webp
 description: 'Ultimately, existing methods were stuck in a trade-off: "Shard KV → FFN bottlenecks, shard FFN → KV duplicates."'
 ---
 

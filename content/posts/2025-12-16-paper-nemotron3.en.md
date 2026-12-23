@@ -7,7 +7,7 @@ tags:
 - Natural Language Processing
 - Machine Learning
 - Mixture of Experts
-cover: https://developer-blogs.nvidia.com/wp-content/uploads/2025/12/image3-8-png.webp
+cover: /assets/images/covers/nemotron3.webp
 draft: false
 description: 'The axis Nemotron 3 repeatedly stresses is inference efficiency on "agentic workloads".'
 ---

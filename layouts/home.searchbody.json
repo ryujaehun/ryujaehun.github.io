@@ -1,5 +1,8 @@
+{{- /* 검색은 낱말마다 부분 일치만 보므로, 글마다 중복을 뺀 낱말 목록이면 본문 전체와 결과가 같다. */ -}}
 {{- $bodies := slice -}}
 {{- range where .Site.RegularPages "Section" "in" .Site.MainSections -}}
-  {{- $bodies = $bodies | append (dict "permalink" .RelPermalink "content" .Plain) -}}
+  {{- $text := .Plain | htmlUnescape | lower | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- $words := split $text " " | uniq -}}
+  {{- $bodies = $bodies | append (dict "permalink" .RelPermalink "content" (delimit $words " ")) -}}
 {{- end -}}
 {{- $bodies | jsonify -}}
