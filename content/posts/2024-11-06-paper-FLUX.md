@@ -6,7 +6,7 @@ tags:
 - Machine Learning
 - Distributed Computing
 title: FLUX Fast Software-based Communication Overlap On GPUs Through Kernel Fusion
-description: '물론입니다. 논문의 주요 내용과 강점, 알고리즘 과정, 한계점에 대해 한국어로 설명드리겠습니다.'
+description: 'Flux는 GPU에서 통신과 종속 계산을 세밀하게 분해하고 커널로 결합해 통신 지연을 최대 96%까지 숨깁니다. 기존 기법 대비 학습은 최대 1.24배, 추론은 1.66배 빨라집니다.'
 ---
 
 논문 : https://arxiv.org/abs/2406.06858

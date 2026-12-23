@@ -16,7 +16,7 @@ class SearchMetadataTests(unittest.TestCase):
         self.page('en/', '')
         self.page('posts/example/', article)
         self.page('en/posts/example/', article)
-        self.page('posts/page/2/', '')
+        self.page('posts/page/2/', '<nav class="pagination mt-12"></nav>')
         (self.root / 'sitemap.xml').write_text('''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://example.com/posts/example/</loc></url></urlset>''')
         for lang in ('', 'en/'):
             path = self.root / lang / 'index.xml'
@@ -45,6 +45,10 @@ class SearchMetadataTests(unittest.TestCase):
         self.assertTrue(any('canonical' in error for error in errors))
         self.assertTrue(any('og:url' in error for error in errors))
         self.assertTrue(any('CollectionPage' in error for error in errors))
+
+    def test_paginated_url_must_render_page_navigation(self):
+        self.page('tags/example/page/2/', '')
+        self.assertEqual(['tags/example/page/2/index.html: paginated URL without page navigation'], self.errors())
 
     def test_full_body_required_even_when_summary_contains_html(self):
         path = self.root / 'index.xml'

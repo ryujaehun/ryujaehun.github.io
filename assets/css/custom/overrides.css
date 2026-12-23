@@ -376,3 +376,14 @@ a.text-primary:focus-visible {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* --------------------------------------------------------------------------
+   11) 번호 목록이 `start` 를 따르게
+
+   테마는 자체 카운터(`item`)를 목록마다 0 에서 시작해, 코드나 표 뒤에서
+   2 번으로 이어지는 `<ol start="2">` 도 1 로 그렸다 (실측 69 편).
+   브라우저 내장 카운터 `list-item` 은 start 와 value 를 반영한다.
+   -------------------------------------------------------------------------- */
+.prose ol { counter-reset: list-item; }
+.prose ol[start] { counter-reset: none; }
+.prose ol > li::before { content: counter(list-item); }

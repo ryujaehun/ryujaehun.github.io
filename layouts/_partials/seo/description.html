@@ -101,8 +101,8 @@
   쪽 번호를 붙인 뒤에 자르면 번호가 먼저 잘려 나가 목록 페이지들이 다시
   같은 설명을 갖는다(실측: /en/categories/code-series/ 3 쪽이 그랬다).
   본문을 먼저 줄이고 그 뒤에 번호를 붙인다. */}}
-{{- if and $out (in (slice "section" "taxonomy" "term") .Kind) -}}
-  {{- with .Paginator -}}
+{{- if $out -}}
+  {{- with partial "helpers/paginator.html" . -}}
     {{- if gt .PageNumber 1 -}}
       {{- $out = $out | truncate 135 "…" -}}
       {{- if eq $.Language.Lang "ko" -}}

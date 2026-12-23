@@ -365,6 +365,12 @@ module: # Hugo 모듈 및 버전 설정입니다.
   hugoVersion:
     extended: true # Sass/SCSS 처리가 가능한 extended 버전을 요구합니다.
     min: 0.165.0
+  mounts:
+    - { source: assets, target: assets }
+    # 글 이미지는 static/assets 에 있어 테마가 크기를 읽지 못했고, <img> 에
+    # width/height 가 빠져 읽는 도중 화면이 밀렸다. assets 로도 연결해
+    # 같은 URL 그대로 크기만 읽게 한다.
+    - { source: static/assets, target: assets/assets }
 
 timeZone: "Asia/Seoul" # 빌드 시 사용할 시간대입니다.
 

@@ -1,0 +1,43 @@
+{{/*
+  테마 `term.html` 의 오버라이드.
+
+  원본은 `.Pages` 를 통째로 그려서 글이 493 편인 카테고리가 1 MB 짜리
+  페이지가 됐다. 목록 페이지(list.html)처럼 쪽을 나누고 쪽 이동을 붙인다.
+*/}}
+{{ define "main" }}
+  {{ $paginator := partial "helpers/paginator.html" . }}
+  {{ $posts := .Pages }}
+  {{ with $paginator }}{{ $posts = .Pages }}{{ end }}
+
+  <header class="mb-8">
+    <div class="mb-4 flex items-center gap-3">
+      {{ $icon := index (dict "tag" "tag" "category" "folder") .Data.Singular | default "bookmark" }}
+      {{ partial "features/icon.html" (dict "name" $icon "size" "lg" "ariaLabel" "") }}
+      <h1 class="text-foreground text-3xl font-bold">{{ .Title }}</h1>
+    </div>
+
+    {{ with .Content }}
+      <div class="prose prose-neutral dark:prose-invert mb-6 max-w-none">{{ . }}</div>
+    {{ end }}
+
+    <div class="text-muted-foreground flex items-center gap-4 text-sm">
+      <div class="flex items-center gap-1">
+        {{ partial "features/icon.html" (dict "name" "file-text" "size" "sm" "ariaLabel" "") }}
+        <span>{{ T "list.pages" (dict "count" (len .Pages)) }}</span>
+      </div>
+      {{ with $paginator }}
+        {{ if gt .TotalPages 1 }}
+          <div class="flex items-center gap-1">
+            {{ partial "features/icon.html" (dict "name" "layers" "size" "sm" "ariaLabel" "") }}
+            <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </header>
+
+  {{ partial "content/post-list.html" (dict "posts" $posts) }}
+  {{ if $paginator }}
+    {{ partial "navigation/pagination.html" . }}
+  {{ end }}
+{{ end }}

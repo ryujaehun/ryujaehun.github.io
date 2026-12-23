@@ -12,10 +12,8 @@
 {{/* Later pages across languages contain different sets of posts. Linking
      them to translated page one would misrepresent translation equivalence. */}}
 {{- $firstPage := true -}}
-{{- if in (slice "section" "taxonomy" "term") .Kind -}}
-  {{- with .Paginator -}}
-    {{- $firstPage = eq .PageNumber 1 -}}
-  {{- end -}}
+{{- with partial "helpers/paginator.html" . -}}
+  {{- $firstPage = eq .PageNumber 1 -}}
 {{- end -}}
 {{- if and .IsTranslated $firstPage -}}
   {{- $all := .AllTranslations -}}
