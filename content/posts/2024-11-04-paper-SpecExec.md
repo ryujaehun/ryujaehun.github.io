@@ -6,7 +6,7 @@ tags:
 - Natural Language Processing
 title: SpecExec Massively Parallel Speculative Decoding for Interactive LLM Inference
   on Consumer Devices
-description: '논문 "SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices"의 주요 강점과 독창적인 점, 핵심 알고리즘 예시, 한계점 등을 한국어로 설명드리겠습니다.'
+description: 'SpecExec는 50B 이상 모델을 CPU RAM이나 SSD로 오프로드해야 하는 소비자용 GPU에서 추측 디코딩으로 반복당 최대 20개의 토큰을 생성합니다. 강점과 핵심 알고리즘, 한계를 정리했습니다.'
 ---
 
 논문 : https://arxiv.org/abs/2406.02532

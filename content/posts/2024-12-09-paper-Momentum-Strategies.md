@@ -4,7 +4,7 @@ categories:
 - finance
 date: "2024-12-09"
 title: Momentum Strategies
-description: '논문 "Momentum Strategies" (1996)를 분석하고 요청하신 내용을 자세히 설명드리겠습니다.'
+description: '과거 3~12개월 수익률이 높았던 주식이 이후에도 높은 수익률을 보이는 모멘텀 효과를 실증한 1996년 논문입니다. 포트폴리오 구성 방법과 시장 효율성에 주는 의미를 정리했습니다.'
 ---
 
 [논문 링크](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=225438)

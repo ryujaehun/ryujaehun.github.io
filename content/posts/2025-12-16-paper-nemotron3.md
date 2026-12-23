@@ -421,8 +421,6 @@ Nemotron 3는 “thinking trace에 사용할 최대 토큰 수”를 유저가 �
 ```
 
 
-## 
-
 Nemotron 3의 “핵심 방법론”은 **(A) MoE ↔ Mamba-2를 주로 interleave하고 self-attention은 소수만 두는 하이브리드 레이어 패턴** 과 **(B) LatentMoE로 routed 경로를 latent 차원 $(\ell)$ 로 축소해 all-to-all/weight load를 $(\frac{d}{\ell})$ 배 줄이는 MoE 재설계** 를 결합하는 것이다. (근거: §2.1, Fig.1)  (근거: §2.2, Fig.3) 
 
 ---

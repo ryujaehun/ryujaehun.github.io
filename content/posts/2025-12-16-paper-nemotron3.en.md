@@ -409,8 +409,6 @@ The authors state they will release the model weights, a **10T+ token dataset**,
 Explain the core algorithm, model architecture, or main methodology step by step. Assume the reader is a graduate student in AI. In particular, create a very simple example (toy example) and sample input—such as a simple sentence, a 3×3 pixel image, or a small state space—and show through the example how the input is transformed into output at each step. Define every key term and variable the moment it appears.
 ```
 
-## 
-
 Nemotron 3's "core methodology" combines **(A) a hybrid layer pattern that mainly interleaves MoE ↔ Mamba-2 and keeps only a few self-attention layers** with **(B) an MoE redesign—LatentMoE—that reduces the routed path to a latent dimension (ℓ), cutting all-to-all/weight load by a factor of (d/ℓ)**. (source: §2.1, Fig.1) (source: §2.2, Fig.3)
 
 ---
