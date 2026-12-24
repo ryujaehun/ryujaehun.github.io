@@ -4974,6 +4974,43 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2611.11450": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-25-paper-2611.11450.md",
+  "failure_kind": "transient",
+  "failures": 0,
+  "first_seen": "2026-12-25",
+  "last_error": "summarize: 모든 모델이 실패했습니다.\nopencode-go/mimo-v2.6-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/longcat-2.5: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode/mimo-v2.6-flash-free: opencode 가 600초 안에 끝나지 않았습니다.\nopencode-go/glm-5.3-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/minimax-m3.1-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+  "last_failed_at": "2026-12-24T23:25:48.707640+00:00",
+  "matched": {
+   "adjacent": [
+    "distillation"
+   ],
+   "core": [
+    "kv cache"
+   ],
+   "systems": [
+    "fp8",
+    "quantization"
+   ]
+  },
+  "materialized_at": "2026-12-25",
+  "next_retry_at": "2026-12-24T23:40:48.707640+00:00",
+  "score": 0.562,
+  "slug": "paper-2611-11450",
+  "status": "failed",
+  "title": "How Much Training-Inference Mismatch Can On-Policy Distillation Tolerate?",
+  "transient_failures": 1
+ },
  "2611.12304": {
   "assets": {
    "figures": [],
@@ -7716,5 +7753,43 @@
   },
   "version": "v1",
   "writer_checkpoint_reused": true
+ },
+ "2612.37744": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   "cs.LG",
+   "cs.CV"
+  ],
+  "draft_path": "content/posts/2026-12-25-paper-2612.37744v1.md",
+  "failure_kind": "transient",
+  "failures": 0,
+  "first_seen": "2026-12-25",
+  "last_error": "summarize: 모든 모델이 실패했습니다.\nopencode-go/mimo-v2.6-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/longcat-2.5: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode/mimo-v2.6-flash-free: opencode 출력에 본문 text 이벤트가 없습니다. 진단: 2612.37744-revision-3-5629ef49f949422b927b767a669e1811.json\nopencode-go/glm-5.3-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/minimax-m3.1-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+  "last_failed_at": "2026-12-24T23:41:43.610579+00:00",
+  "matched": {
+   "adjacent": [
+    "distillation",
+    "mixture-of-experts",
+    "moe"
+   ],
+   "systems": [
+    "overlapping",
+    "pruning"
+   ]
+  },
+  "materialized_at": "2026-12-25",
+  "next_retry_at": "2026-12-24T23:56:43.610579+00:00",
+  "score": 0.6247,
+  "slug": "paper-2612-37744v1",
+  "status": "failed",
+  "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+  "transient_failures": 1,
+  "version": "v1"
  }
 }
