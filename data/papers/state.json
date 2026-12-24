@@ -7565,8 +7565,8 @@
   "failure_kind": "transient",
   "failures": 0,
   "first_seen": "2026-12-24",
-  "last_error": "summarize: 모든 모델이 실패했습니다.\nopencode-go/mimo-v2.6-flash: opencode 가 600초 안에 끝나지 않았습니다.\nopencode-go/longcat-2.5: opencode 가 600초 안에 끝나지 않았습니다.\nopencode/mimo-v2.6-flash-free: opencode 가 600초 안에 끝나지 않았습니다.",
-  "last_failed_at": "2026-12-24T07:55:40.091916+00:00",
+  "last_error": "summarize: 모든 모델이 실패했습니다.\nopencode-go/minimax-m3.1-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/mimo-v2.6-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/longcat-2.5: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode/deepseek-v4.1-flash-free: 품질 검사 실패: 원문 그림이 없는 긴 리뷰에는 핵심 동작을 보여주는 도식이 필요함\nopencode/mimo-v2.6-flash-free: opencode 가 600초 안에 끝나지 않았습니다.",
+  "last_failed_at": "2026-12-24T11:37:39.954659+00:00",
   "matched": {
    "adjacent": [
     "cache",
@@ -7585,7 +7585,7 @@
    ]
   },
   "materialized_at": "2026-12-24",
-  "next_retry_at": "2026-12-24T08:10:40.091916+00:00",
+  "next_retry_at": "2026-12-24T11:52:39.954659+00:00",
   "notification": {
    "attempts": 0,
    "error_category": "publication-missing",
@@ -7600,7 +7600,7 @@
   "slug": "paper-2612-35527v1",
   "status": "failed",
   "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
-  "transient_failures": 1,
+  "transient_failures": 2,
   "version": "v1"
  },
  "2612.36899": {
