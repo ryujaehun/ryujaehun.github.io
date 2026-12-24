@@ -7547,5 +7547,138 @@
    "status": "completed"
   },
   "writer_checkpoint_reused": false
+ },
+ "2612.35527": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   "cs.CL",
+   "cs.AI",
+   "cs.LG"
+  ],
+  "draft_path": "content/posts/2026-12-24-paper-2612.35527v1.md",
+  "failure_kind": "transient",
+  "failures": 0,
+  "first_seen": "2026-12-24",
+  "last_error": "summarize: 모든 모델이 실패했습니다.\nopencode-go/mimo-v2.6-flash: opencode 가 600초 안에 끝나지 않았습니다.\nopencode-go/longcat-2.5: opencode 가 600초 안에 끝나지 않았습니다.\nopencode/mimo-v2.6-flash-free: opencode 가 600초 안에 끝나지 않았습니다.",
+  "last_failed_at": "2026-12-24T07:55:40.091916+00:00",
+  "matched": {
+   "adjacent": [
+    "cache",
+    "decoding",
+    "long context",
+    "throughput"
+   ],
+   "core": [
+    "kv cache"
+   ],
+   "named_systems": [
+    "lserve"
+   ],
+   "systems": [
+    "overlapping"
+   ]
+  },
+  "materialized_at": "2026-12-24",
+  "next_retry_at": "2026-12-24T08:10:40.091916+00:00",
+  "score": 0.6336,
+  "slug": "paper-2612-35527v1",
+  "status": "failed",
+  "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+  "transient_failures": 1,
+  "version": "v1"
+ },
+ "2612.36899": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   "cs.CL",
+   "cs.AI"
+  ],
+  "draft_path": "content/posts/2026-12-24-paper-2612.36899v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-24",
+  "matched": {
+   "adjacent": [
+    "decoding"
+   ],
+   "core": [
+    "efficient inference",
+    "inference efficiency",
+    "speculative decoding"
+   ],
+   "systems": [
+    "on-device",
+    "quantization"
+   ],
+   "weak": [
+    "efficient"
+   ]
+  },
+  "materialized_at": "2026-12-24",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": true,
+     "cost_usd": 0.0,
+     "independent_of_writer": true,
+     "model": "opencode-go/glm-5.3-flash",
+     "output": "2612.36899-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": true,
+     "cost_usd": 0.0,
+     "independent_of_writer": true,
+     "model": "opencode-go/minimax-m3.1-flash",
+     "output": "2612.36899-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": true,
+     "cost_usd": 0.0,
+     "independent_of_writer": true,
+     "model": "opencode-go/deepseek-v4.1-flash",
+     "output": "2612.36899-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.8838,
+  "slug": "paper-2612-36899v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-24",
+  "summary_cost_usd": 0.0,
+  "summary_model": "opencode-go/gemini-4-argon",
+  "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+  "translation": {
+   "completed_at": "2026-12-24",
+   "cost_usd": 0,
+   "model": "opencode-go/gemini-4-argon",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": true
  }
 }
