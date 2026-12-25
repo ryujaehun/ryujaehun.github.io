@@ -7824,11 +7824,8 @@
    "cs.CV"
   ],
   "draft_path": "content/posts/2026-12-25-paper-2612.37744v1.md",
-  "failure_kind": "transient",
   "failures": 0,
   "first_seen": "2026-12-25",
-  "last_error": "summarize: 모든 모델이 실패했습니다.\nopencode-go/mimo-v2.6-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/longcat-2.5: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode/mimo-v2.6-flash-free: opencode 출력에 본문 text 이벤트가 없습니다. 진단: 2612.37744-revision-3-5629ef49f949422b927b767a669e1811.json\nopencode-go/glm-5.3-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.\nopencode-go/minimax-m3.1-flash: opencode 오류: provider.go-limit: 429: OpenCode Go monthly usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
-  "last_failed_at": "2026-12-24T23:41:43.610579+00:00",
   "matched": {
    "adjacent": [
     "distillation",
@@ -7841,7 +7838,6 @@
    ]
   },
   "materialized_at": "2026-12-25",
-  "next_retry_at": "2026-12-24T23:56:43.610579+00:00",
   "notification": {
    "attempts": 0,
    "error_category": "publication-missing",
@@ -7852,11 +7848,60 @@
     "https://jaehun.me/en/posts/paper-2612-37744v1/"
    ]
   },
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": true,
+     "cost_usd": 0.0,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.37744-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": true,
+     "cost_usd": 0.0,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.37744-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": true,
+     "cost_usd": 0.0,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.37744-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
   "score": 0.6247,
   "slug": "paper-2612-37744v1",
-  "status": "failed",
+  "status": "summarized",
+  "summarized_at": "2026-12-25",
+  "summary_cost_usd": 0.0,
+  "summary_model": "anthropic/claude-sonnet-5-6",
   "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
   "transient_failures": 1,
-  "version": "v1"
+  "translation": {
+   "completed_at": "2026-12-25",
+   "cost_usd": 0.200982,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": true
  }
 }
