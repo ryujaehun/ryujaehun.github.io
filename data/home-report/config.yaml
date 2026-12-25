@@ -16,8 +16,8 @@ news_feeds:
   url: https://news.google.com/rss/search?q=%EC%84%9C%EC%9A%B8+%EA%B2%BD%EA%B8%B0+%EB%B6%80%EB%8F%99%EC%82%B0+%EC%95%84%ED%8C%8C%ED%8A%B8+when%3A35d&hl=ko&gl=KR&ceid=KR%3Ako
 llm:
   models:
-  - opencode-go/deepseek-v4.1-flash
-  - opencode-go/glm-5.3-flash
+  - anthropic/claude-sonnet-5-6
+  - anthropic/claude-opus-5-6
   timeout_seconds: 480
   max_attempts: 2
   total_timeout_seconds: 2100
@@ -26,17 +26,16 @@ llm:
   max_revision_rounds: 3
   reviewers:
     facts:
-    - opencode-go/qwen3.8-flash
-    - opencode-go/glm-5.3-flash
+    - anthropic/claude-opus-5-6
+    - anthropic/claude-sonnet-5-6
     reader:
-    - opencode-go/minimax-m3.1-flash
-    - opencode-go/longcat-2.5
+    - anthropic/claude-sonnet-5-6
   revision_models:
-  - opencode-go/deepseek-v4.1-flash
-  - opencode-go/glm-5.3-flash
+  - anthropic/claude-sonnet-5-6
+  - anthropic/claude-opus-5-6
   final_models:
-  - opencode-go/glm-5.3-flash
-  - opencode-go/qwen3.8-flash
+  - anthropic/claude-opus-5-6
+  - anthropic/claude-sonnet-5-6
   workflow_by_kind:
     weekly: analysis-first-v1
 publish:
@@ -89,7 +88,7 @@ report_quality:
     area: 35
     floor_band: 6층 이상
 deployment:
-  expected_commit: 0b768c536a1d62ce241565c754f184f24534a898
+  expected_commit: 490d23709db10fb8addf66b39bb0685e92b7d5ec
 
 regional_report:
   enabled: true

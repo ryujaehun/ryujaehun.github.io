@@ -218,61 +218,41 @@ organizations:
   - han lab
 
 summarize:
+  # 실제 평가셋 비교 후 기본 적용. 수동 summarize --evidence로도 활성화할 수 있다.
   evidence:
     enabled: false
     timeout_seconds: 600
     fallback_timeout_seconds: 600
-    repair_variants:
-      opencode-go/minimax-m3.1-flash: low
-  # 기존 Go 구독으로 원문 대조 → 문장·구조 → DeepSeek 최종 원문 대조.
   revision:
+    # 원문 대조(Opus) → 독자 관점 편집(Sonnet) → 최종 원문 대조(Opus).
+    # 원문 대조 차수는 초고 작성 모델을 쓸 수 없고, 독자 편집만 같은 모델을 허용한다.
     rounds: 3
     round_models:
-      - [opencode-go/glm-5.3-flash]
-      - [opencode-go/minimax-m3.1-flash]
-    # 무료 IP 한도와 분리된 Go 구독 후보만 사용한다.
+      - [anthropic/claude-opus-5-6]
+      - [anthropic/claude-sonnet-5-6]
     models:
-      - opencode-go/mimo-v2.6-flash
-      - opencode-go/longcat-2.5
+      - anthropic/claude-sonnet-5-6
     final_models:
-      - opencode-go/deepseek-v4.1-flash
-    # 같은 원문 대조 요청에서 확인한 추론 옵션. 모델별로만 적용한다.
-    model_variants:
-      opencode-go/deepseek-v4.1-flash: low
-    timeout_seconds: 600
-  model: opencode-go/deepseek-v4-pro
-  # 1차가 실패하면(프로바이더 한도·장애) 여기로 넘어간다. 무료 모델이라
-  # 그날 수집분을 통째로 버리는 것보다 낫다. 실제로 쓴 모델은 초안
-  # 카테고리(with-…)에 남으니 나중에 구분된다.
-  fallback_models:
-    - opencode-go/gemini-4-argon # Go 구독 한도
-    - opencode/hy4-flash-free
-    - opencode/deepseek-v4.1-flash-free
-    - opencode/mimo-v2.6-flash-free
-  # PDF 비지원 무료 모델에는 페이지 번호를 보존한 원문 텍스트를 첨부한다.
-  pdf_text_models:
-    - opencode/hy4-flash-free
-    - opencode/deepseek-v4.1-flash-free
-    - opencode/mimo-v2.6-flash-free
-  variant: null           # opencode --variant 값. null 이면 생략한다.
+      - anthropic/claude-opus-5-6
+    timeout_seconds: 900
+  model: anthropic/claude-sonnet-5-6
+  # 초고를 Opus 가 쓰면 원문 대조를 맡을 다른 모델이 없어진다. 일시 오류는
+  # SDK 가 재시도하고, 그래도 실패하면 다음 실행이 이어받는다.
+  fallback_models: []
+  variant: null           # Claude effort(low~max). null 이면 medium.
   timeout_seconds: 900
   fallback_timeout_seconds: 600
 
 translate:
+  # 실제 한영 표본 평가 전까지 의미 대조는 선택 실행한다.
   semantic_review:
     enabled: false
     models:
-      - opencode-go/glm-5.3-flash
-      - opencode-go/minimax-m3.1-flash
+      - anthropic/claude-opus-5-6
     timeout_seconds: 600
-  # 번역은 요약보다 쉬운 일이라 싼 모델로 충분하다. 실측 비용은 요약이
-  # 편당 $0.008 남짓이었고 번역은 입력이 짧아 더 싸다.
-  model: opencode-go/deepseek-v4.1-flash
+  model: anthropic/claude-sonnet-5-6
   fallback_models:
-    - opencode-go/gemini-4-argon # Go 구독 한도
-    - opencode/hy4-flash-free
-    - opencode/deepseek-v4.1-flash-free
-    - opencode/mimo-v2.6-flash-free
+    - anthropic/claude-opus-5-6
   variant: null
   timeout_seconds: 900
   fallback_timeout_seconds: 600
