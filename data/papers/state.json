@@ -7904,5 +7904,176 @@
   },
   "version": "v1",
   "writer_checkpoint_reused": true
+ },
+ "2612.40502": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   "cs.LG",
+   "cs.CL",
+   "cs.DC"
+  ],
+  "draft_path": "content/posts/2026-12-26-paper-2612.40502v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-26",
+  "matched": {
+   "adjacent": [
+    "decoding",
+    "kernel",
+    "long context",
+    "throughput"
+   ],
+   "core": [
+    "kv cache",
+    "llm inference"
+   ],
+   "named_systems": [
+    "triton"
+   ],
+   "systems": [
+    "int4"
+   ]
+  },
+  "materialized_at": "2026-12-26",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.390736,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.40502-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.224824,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.40502-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.400896,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.40502-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6218,
+  "slug": "paper-2612-40502v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-26",
+  "summary_cost_usd": 1.287622,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+  "translation": {
+   "failure_kind": "permanent",
+   "failures": 1,
+   "last_error": "모든 모델이 실패했습니다.\nanthropic/claude-sonnet-5-6: 품질 검사 실패: 수치–단위 추가 또는 단위 변경: multiplier=5.25 (1개)\nanthropic/claude-opus-5-6: 품질 검사 실패: 수치–단위 추가 또는 단위 변경: multiplier=5.25 (1개)",
+   "last_failed_at": "2026-12-25T23:18:12.357544+00:00",
+   "status": "failed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": false
+ },
+ "2612.41057": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2612.41057/fig1-teaser-21c33d2d.webp",
+    "/assets/images/papers/2612.41057/fig3-async06b-dynamics-320cc355.webp",
+    "/assets/images/papers/2612.41057/fig-forgetting-decomp-41ff4bab.webp",
+    "/assets/images/papers/2612.41057/fig4-sync06b-ablation-89cf4551.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 7,
+   "warnings": []
+  },
+  "categories": [
+   "cs.LG",
+   "cs.CL"
+  ],
+  "draft_path": "content/posts/2026-12-26-paper-2612.41057v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-26",
+  "matched": {
+   "systems": [
+    "fp4"
+   ],
+   "weak": [
+    "llm",
+    "optimization"
+   ]
+  },
+  "materialized_at": "2026-12-26",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.440952,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.41057-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.253602,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.41057-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.43146,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.41057-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5778,
+  "slug": "paper-2612-41057v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-26",
+  "summary_cost_usd": 1.411402,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Nesterov Policy Optimization",
+  "translation": {
+   "completed_at": "2026-12-26",
+   "cost_usd": 0.095712,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": false
  }
 }
