@@ -7839,10 +7839,11 @@
   },
   "materialized_at": "2026-12-25",
   "notification": {
-   "attempts": 0,
-   "error_category": "publication-missing",
+   "attempts": 1,
+   "message_sha256": "db17ec980bebbe764058c986db0159d8c44903eb9db0708e656efcc6179aabd0",
    "notification_id": "paper:2612.37744v1:ko-en",
-   "status": "notify-pending",
+   "sent_at": "2026-12-25T08:35:19.105928+00:00",
+   "status": "sent",
    "urls": [
     "https://jaehun.me/posts/paper-2612-37744v1/",
     "https://jaehun.me/en/posts/paper-2612-37744v1/"
