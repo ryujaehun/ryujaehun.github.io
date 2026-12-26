@@ -7992,11 +7992,15 @@
   "summary_model": "anthropic/claude-sonnet-5-6",
   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
   "translation": {
-   "failure_kind": "permanent",
-   "failures": 2,
-   "last_error": "모든 모델이 실패했습니다.\nanthropic/claude-sonnet-5-6: 품질 검사 실패: 수치–단위 추가 또는 단위 변경: multiplier=5.25 (1개)\nanthropic/claude-opus-5-6: 품질 검사 실패: 수치–단위 추가 또는 단위 변경: multiplier=5.25 (1개)",
-   "last_failed_at": "2026-12-26T05:56:39.137019+00:00",
-   "status": "failed"
+   "completed_at": "2026-12-26",
+   "cost_usd": 0.102608,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
   },
   "version": "v1",
   "writer_checkpoint_reused": false
