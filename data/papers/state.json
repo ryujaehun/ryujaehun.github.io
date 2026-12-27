@@ -6170,6 +6170,17 @@
    ]
   },
   "materialized_at": "2026-12-27",
+  "notification": {
+   "attempts": 1,
+   "message_sha256": "ce1995626e524e4c91a73c990b1ecf15db3ccbc8371366b02a7094c46bcf164a",
+   "notification_id": "paper:2611.33636:ko-en",
+   "sent_at": "2026-12-27T04:01:58.028965+00:00",
+   "status": "sent",
+   "urls": [
+    "https://jaehun.me/posts/paper-2611-33636/",
+    "https://jaehun.me/en/posts/paper-2611-33636/"
+   ]
+  },
   "quality": {
    "scope": "structure-and-evidence-presence",
    "status": "passed",
@@ -7558,6 +7569,16 @@
    ]
   },
   "materialized_at": "2026-12-27",
+  "notification": {
+   "attempts": 0,
+   "error_category": "publication-missing",
+   "notification_id": "paper:2612.25958:ko-en",
+   "status": "notify-pending",
+   "urls": [
+    "https://jaehun.me/posts/paper-2612-25958/",
+    "https://jaehun.me/en/posts/paper-2612-25958/"
+   ]
+  },
   "score": 0.5615,
   "slug": "paper-2612-25958",
   "status": "failed",
