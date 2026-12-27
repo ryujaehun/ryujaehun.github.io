@@ -6139,6 +6139,91 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2611.33636": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.33636/attention-k-sweep-6abd90fb.webp",
+    "/assets/images/papers/2611.33636/ffn-latency-psnr-c7c63a06.webp",
+    "/assets/images/papers/2611.33636/overallarch-72471413.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-27-paper-2611.33636.md",
+  "failures": 0,
+  "first_seen": "2026-12-27",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "kernel"
+   ],
+   "core": [
+    "sparse attention"
+   ],
+   "weak": [
+    "efficient"
+   ]
+  },
+  "materialized_at": "2026-12-27",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.483804,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2611.33636-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.255378,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2611.33636-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.478896,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2611.33636-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.561,
+  "slug": "paper-2611-33636",
+  "status": "summarized",
+  "summarized_at": "2026-12-27",
+  "summary_cost_usd": 1.5491139999999999,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "What Is Redundant at High Resolution? Efficient Attention and Feed-Forward Design for All-in-One Image Restoration",
+  "translation": {
+   "completed_at": "2026-12-27",
+   "cost_usd": 0.106544,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2611.34147": {
   "assets": {
    "figures": [
@@ -7441,6 +7526,42 @@
   },
   "version": "v1",
   "writer_checkpoint_reused": false
+ },
+ "2612.25958": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 4,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-27-paper-2612.25958.md",
+  "failure_kind": "permanent",
+  "failures": 1,
+  "first_seen": "2026-12-27",
+  "last_error": "summarize: 모든 모델이 실패했습니다.\nanthropic/claude-sonnet-5-6: 품질 검사 실패: 원문 그림이 없는 긴 리뷰에는 핵심 동작을 보여주는 도식이 필요함",
+  "last_failed_at": "2026-12-27T03:59:35.186998+00:00",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "moe"
+   ],
+   "core": [
+    "sparse attention"
+   ],
+   "systems": [
+    "nvfp4",
+    "sparsity"
+   ]
+  },
+  "materialized_at": "2026-12-27",
+  "score": 0.5615,
+  "slug": "paper-2612-25958",
+  "status": "failed",
+  "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation"
  },
  "2612.26372": {
   "assets": {
