@@ -7551,10 +7551,10 @@
   ],
   "draft_path": "content/posts/2026-12-27-paper-2612.25958.md",
   "failure_kind": "permanent",
-  "failures": 1,
+  "failures": 2,
   "first_seen": "2026-12-27",
   "last_error": "summarize: 모든 모델이 실패했습니다.\nanthropic/claude-sonnet-5-6: 품질 검사 실패: 원문 그림이 없는 긴 리뷰에는 핵심 동작을 보여주는 도식이 필요함",
-  "last_failed_at": "2026-12-27T03:59:35.186998+00:00",
+  "last_failed_at": "2026-12-27T23:03:11.728852+00:00",
   "matched": {
    "adjacent": [
     "attention",
