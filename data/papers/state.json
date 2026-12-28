@@ -6139,6 +6139,91 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2611.30634": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2611.30634/rewire-885f7868.webp",
+    "/assets/images/papers/2611.30634/arch-56df106f.webp",
+    "/assets/images/papers/2611.30634/scaling-law-loomformer-d9dc7b03.webp",
+    "/assets/images/papers/2611.30634/loompythia-analysis-main-df162d16.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-29-paper-2611.30634.md",
+  "failures": 0,
+  "first_seen": "2026-12-29",
+  "matched": {
+   "adjacent": [
+    "attention"
+   ],
+   "systems": [
+    "linear attention"
+   ],
+   "weak": [
+    "transformer"
+   ]
+  },
+  "materialized_at": "2026-12-29",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.523048,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2611.30634-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.299196,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2611.30634-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.54232,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2611.30634-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5591,
+  "slug": "paper-2611-30634",
+  "status": "summarized",
+  "summarized_at": "2026-12-29",
+  "summary_cost_usd": 1.698142,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Rewirable Circuits in Transformers with Loom Attention",
+  "translation": {
+   "completed_at": "2026-12-29",
+   "cost_usd": 0.106622,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2611.33636": {
   "assets": {
    "figures": [
@@ -7435,6 +7520,83 @@
    },
    "status": "completed"
   },
+  "writer_checkpoint_reused": false
+ },
+ "2612.20844": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2612.20844/fig1a-geometry-76911be9.webp",
+    "/assets/images/papers/2612.20844/fig2a-operator-7e3eab63.webp",
+    "/assets/images/papers/2612.20844/fig2b-kernel-e7ac2a11.webp",
+    "/assets/images/papers/2612.20844/fig4b-ckv9b-state-59706673.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "failure_kind": "permanent",
+  "failures": 3,
+  "first_seen": "2026-12-29",
+  "last_error": "Preflight math failed (exit 1); see /opt/actions-runner/_work/blog-automation/blog-automation/paper-preflight/math.log",
+  "last_failed_at": "2026-12-28T23:28:52.495512+00:00",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "distillation",
+    "kernel",
+    "long context"
+   ],
+   "systems": [
+    "compression"
+   ],
+   "weak": [
+    "scaling"
+   ]
+  },
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.559924,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.20844-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.313354,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.20844-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.563964,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.20844-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5588,
+  "slug": "paper-2612-20844",
+  "status": "failed",
+  "summary_cost_usd": 1.828352,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
   "writer_checkpoint_reused": false
  },
  "2612.25078": {
