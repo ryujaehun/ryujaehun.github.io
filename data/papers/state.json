@@ -7550,11 +7550,8 @@
    null
   ],
   "draft_path": "content/posts/2026-12-27-paper-2612.25958.md",
-  "failure_kind": "permanent",
   "failures": 2,
   "first_seen": "2026-12-27",
-  "last_error": "summarize: 모든 모델이 실패했습니다.\nanthropic/claude-sonnet-5-6: 품질 검사 실패: 원문 그림이 없는 긴 리뷰에는 핵심 동작을 보여주는 도식이 필요함",
-  "last_failed_at": "2026-12-27T23:03:11.728852+00:00",
   "matched": {
    "adjacent": [
     "attention",
@@ -7579,10 +7576,59 @@
     "https://jaehun.me/en/posts/paper-2612-25958/"
    ]
   },
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.368792,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.25958-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.218026,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.25958-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.376456,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.25958-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
   "score": 0.5615,
   "slug": "paper-2612-25958",
-  "status": "failed",
-  "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation"
+  "status": "summarized",
+  "summarized_at": "2026-12-28",
+  "summary_cost_usd": 1.159964,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+  "translation": {
+   "completed_at": "2026-12-28",
+   "cost_usd": 0.078138,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
  },
  "2612.26372": {
   "assets": {
