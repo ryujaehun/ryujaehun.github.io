@@ -7336,6 +7336,91 @@
   },
   "writer_checkpoint_reused": false
  },
+ "2612.13428": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-30-paper-2612.13428.md",
+  "failures": 0,
+  "first_seen": "2026-12-30",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "autoregressive",
+    "distillation"
+   ],
+   "core": [
+    "key-value cache"
+   ],
+   "systems": [
+    "overlapping"
+   ],
+   "weak": [
+    "efficient"
+   ]
+  },
+  "materialized_at": "2026-12-30",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.433776,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.13428-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.248078,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.13428-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.43116,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.13428-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5581,
+  "slug": "paper-2612-13428",
+  "status": "summarized",
+  "summarized_at": "2026-12-30",
+  "summary_cost_usd": 1.364946,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+  "translation": {
+   "completed_at": "2026-12-30",
+   "cost_usd": 0.092592,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2612.16349": {
   "assets": {
    "figures": [
@@ -8453,6 +8538,94 @@
   "translation": {
    "completed_at": "2026-12-26",
    "cost_usd": 0.095712,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "version": "v1",
+  "writer_checkpoint_reused": false
+ },
+ "2612.45079": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2612.45079/fig-reader-landing-a36a3f71.webp",
+    "/assets/images/papers/2612.45079/fig-arch-4ff149d2.webp",
+    "/assets/images/papers/2612.45079/fig-modes-cc22bde2.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   "cs.CL"
+  ],
+  "draft_path": "content/posts/2026-12-30-paper-2612.45079v1.md",
+  "failures": 0,
+  "first_seen": "2026-12-30",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "cache",
+    "long context"
+   ],
+   "core": [
+    "kv cache",
+    "speculative decoding"
+   ],
+   "named_systems": [
+    "sglang"
+   ]
+  },
+  "materialized_at": "2026-12-30",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.606564,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.45079-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.304344,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.45079-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.555648,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.45079-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6159,
+  "slug": "paper-2612-45079v1",
+  "status": "summarized",
+  "summarized_at": "2026-12-30",
+  "summary_cost_usd": 1.85996,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+  "translation": {
+   "completed_at": "2026-12-30",
+   "cost_usd": 0.095944,
    "model": "anthropic/claude-sonnet-5-6",
    "quality": {
     "scope": "structure-and-normalized-quantities",
