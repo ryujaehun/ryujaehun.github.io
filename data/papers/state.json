@@ -8560,6 +8560,91 @@
   "version": "v1",
   "writer_checkpoint_reused": false
  },
+ "2612.44721": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2612.44721/llada-live-165bcb6e.webp",
+    "/assets/images/papers/2612.44721/llada-live-harness-c6486f87.webp",
+    "/assets/images/papers/2612.44721/llada3-live-inference-a5da5fa9.webp",
+    "/assets/images/papers/2612.44721/llada-interaction-latency-8853534d.webp",
+    "/assets/images/papers/2612.44721/llada3-ar-selfspec-3f502887.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-31-paper-2612.44721.md",
+  "failures": 0,
+  "first_seen": "2026-12-31",
+  "matched": {
+   "adjacent": [
+    "autoregressive",
+    "latency",
+    "mixture-of-experts"
+   ],
+   "core": [
+    "speculative decoding"
+   ]
+  },
+  "materialized_at": "2026-12-31",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.41868,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.44721-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.263458,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.44721-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.441732,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.44721-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5636,
+  "slug": "paper-2612-44721",
+  "status": "summarized",
+  "summarized_at": "2026-12-31",
+  "summary_cost_usd": 1.444218,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+  "translation": {
+   "completed_at": "2026-12-31",
+   "cost_usd": 0.19547199999999998,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2612.45079": {
   "assets": {
    "figures": [
@@ -8657,6 +8742,91 @@
    "status": "completed"
   },
   "version": "v1",
+  "writer_checkpoint_reused": false
+ },
+ "2612.45409": {
+  "assets": {
+   "figures": [
+    "/assets/images/papers/2612.45409/avatar-teaser-9c46faac.webp",
+    "/assets/images/papers/2612.45409/h3-stream-cc0755dc.webp",
+    "/assets/images/papers/2612.45409/h3-speech-window-6133f978.webp"
+   ],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 3,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2026-12-31-paper-2612.45409.md",
+  "failures": 0,
+  "first_seen": "2026-12-31",
+  "matched": {
+   "adjacent": [
+    "autoregressive",
+    "distillation"
+   ],
+   "core": [
+    "ttft"
+   ],
+   "systems": [
+    "low-precision"
+   ]
+  },
+  "materialized_at": "2026-12-31",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.387624,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.45409-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.220616,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.45409-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.382984,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.45409-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.6963,
+  "slug": "paper-2612-45409",
+  "status": "summarized",
+  "summarized_at": "2026-12-31",
+  "summary_cost_usd": 1.190418,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+  "translation": {
+   "completed_at": "2026-12-31",
+   "cost_usd": 0.09276,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
   "writer_checkpoint_reused": false
  }
 }
