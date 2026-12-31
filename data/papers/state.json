@@ -32,6 +32,97 @@
   "status": "materialized",
   "title": "SQS: Bayesian DNN Compression through Sparse Quantized Sub-distributions"
  },
+ "2606.31093": {
+  "assets": {
+   "figures": [],
+   "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2027-01-01-paper-2606.31093.md",
+  "failures": 0,
+  "first_seen": "2027-01-01",
+  "matched": {
+   "adjacent": [
+    "latency",
+    "long context",
+    "throughput"
+   ],
+   "core": [
+    "ttft"
+   ],
+   "named_systems": [
+    "sglang",
+    "vllm"
+   ],
+   "systems": [
+    "gpu memory",
+    "gpu sharing",
+    "resharding"
+   ],
+   "weak": [
+    "llm"
+   ]
+  },
+  "materialized_at": "2027-01-01",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.47328,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2606.31093-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.27525,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2606.31093-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.503212,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2606.31093-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5612,
+  "slug": "paper-2606-31093",
+  "status": "summarized",
+  "summarized_at": "2027-01-01",
+  "summary_cost_usd": 1.574768,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Omni-Flow: A Decoupled Inference Framework for Compound Multimodal Models",
+  "translation": {
+   "completed_at": "2027-01-01",
+   "cost_usd": 0.08082,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
  "2609.01343": {
   "assets": {
    "figures": [],
@@ -8845,6 +8936,90 @@
   "translation": {
    "completed_at": "2026-12-31",
    "cost_usd": 0.09276,
+   "model": "anthropic/claude-sonnet-5-6",
+   "quality": {
+    "scope": "structure-and-normalized-quantities",
+    "semantic_review": "disabled",
+    "version": 1
+   },
+   "status": "completed"
+  },
+  "writer_checkpoint_reused": false
+ },
+ "2612.47240": {
+  "assets": {
+   "figures": [],
+   "license": "http://creativecommons.org/licenses/by/4.0/",
+   "pdf_pages": 0,
+   "tables": 8,
+   "warnings": []
+  },
+  "categories": [
+   null
+  ],
+  "draft_path": "content/posts/2027-01-01-paper-2612.47240.md",
+  "failures": 0,
+  "first_seen": "2027-01-01",
+  "matched": {
+   "adjacent": [
+    "attention",
+    "decoding",
+    "distillation",
+    "throughput"
+   ],
+   "core": [
+    "inference efficiency",
+    "speculative decoding"
+   ],
+   "systems": [
+    "nvfp4"
+   ]
+  },
+  "materialized_at": "2027-01-01",
+  "quality": {
+   "scope": "structure-and-evidence-presence",
+   "status": "passed",
+   "version": 1
+  },
+  "revision": {
+   "rounds": [
+    {
+     "cached": false,
+     "cost_usd": 0.4545,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.47240-revision-1.md",
+     "round": 1
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.25438,
+     "independent_of_writer": false,
+     "model": "anthropic/claude-sonnet-5-6",
+     "output": "2612.47240-revision-2.md",
+     "round": 2
+    },
+    {
+     "cached": false,
+     "cost_usd": 0.454672,
+     "independent_of_writer": true,
+     "model": "anthropic/claude-opus-5-6",
+     "output": "2612.47240-revision-3.md",
+     "round": 3
+    }
+   ],
+   "status": "passed"
+  },
+  "score": 0.5605,
+  "slug": "paper-2612-47240",
+  "status": "summarized",
+  "summarized_at": "2027-01-01",
+  "summary_cost_usd": 1.4686780000000002,
+  "summary_model": "anthropic/claude-sonnet-5-6",
+  "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+  "translation": {
+   "completed_at": "2027-01-01",
+   "cost_usd": 0.1036,
    "model": "anthropic/claude-sonnet-5-6",
    "quality": {
     "scope": "structure-and-normalized-quantities",
