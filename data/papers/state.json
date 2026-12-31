@@ -69,6 +69,17 @@
    ]
   },
   "materialized_at": "2027-01-01",
+  "notification": {
+   "attempts": 1,
+   "message_sha256": "fc57822419d0af261f913efd6240f3a81cf75b1c75df710035eaf8b7616a42ea",
+   "notification_id": "paper:2606.31093:ko-en",
+   "sent_at": "2026-12-31T23:16:40.654666+00:00",
+   "status": "sent",
+   "urls": [
+    "https://jaehun.me/posts/paper-2606-31093/",
+    "https://jaehun.me/en/posts/paper-2606-31093/"
+   ]
+  },
   "quality": {
    "scope": "structure-and-evidence-presence",
    "status": "passed",
@@ -8976,6 +8987,17 @@
    ]
   },
   "materialized_at": "2027-01-01",
+  "notification": {
+   "attempts": 1,
+   "message_sha256": "534c4cd062aeefc5021122fdc05bd92a13f6fd4a179ab53ad8da6d3f95ddd873",
+   "notification_id": "paper:2612.47240:ko-en",
+   "sent_at": "2026-12-31T23:16:40.654666+00:00",
+   "status": "sent",
+   "urls": [
+    "https://jaehun.me/posts/paper-2612-47240/",
+    "https://jaehun.me/en/posts/paper-2612-47240/"
+   ]
+  },
   "quality": {
    "scope": "structure-and-evidence-presence",
    "status": "passed",
