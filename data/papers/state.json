@@ -7645,11 +7645,9 @@
   "categories": [
    null
   ],
-  "failure_kind": "permanent",
-  "failures": 3,
+  "draft_path": "content/posts/2026-12-29-paper-2612.20844.md",
+  "failures": 0,
   "first_seen": "2026-12-29",
-  "last_error": "Preflight math failed (exit 1); see /opt/actions-runner/_work/blog-automation/blog-automation/paper-preflight/math.log",
-  "last_failed_at": "2026-12-28T23:28:52.495512+00:00",
   "matched": {
    "adjacent": [
     "attention",
@@ -7664,6 +7662,7 @@
     "scaling"
    ]
   },
+  "materialized_at": "2026-12-29",
   "quality": {
    "scope": "structure-and-evidence-presence",
    "status": "passed",
@@ -7700,10 +7699,15 @@
   },
   "score": 0.5588,
   "slug": "paper-2612-20844",
-  "status": "failed",
+  "status": "summarized",
+  "summarized_at": "2026-12-29",
   "summary_cost_usd": 1.828352,
   "summary_model": "anthropic/claude-sonnet-5-6",
   "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+  "translation": {
+   "completed_at": "2026-12-29",
+   "status": "completed"
+  },
   "writer_checkpoint_reused": false
  },
  "2612.25078": {
